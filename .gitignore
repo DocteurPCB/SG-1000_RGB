@@ -1,0 +1,11 @@
+# Fichiers temporaires / sauvegardes KiCad
+*-backups/
+*.kicad_prl
+*.lck
+_autosave-*
+fp-info-cache
+*.bak
+# Routage automatique (fichiers intermediaires)
+*.dsn
+*.ses
+*.rules
