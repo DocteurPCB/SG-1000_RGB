@@ -5,7 +5,7 @@ Transcription KiCad d'un schéma d'origine : décodeur différence de couleur
 TL497 (9 V → ~12 V).
 
 - `sg1000_rgb.kicad_sch` : schéma (format KiCad 7, s'ouvre dans KiCad 8/9)
-- `sg1000_rgb.kicad_pcb` : circuit imprimé (2 couches, 134,5 × 94,9 mm, tout traversant)
+- `sg1000_rgb.kicad_pcb` : circuit imprimé CMS 2 couches, 33,11 × 45,66 mm, à la place du modulateur RF1
 - `sg1000_rgb.pdf`, `sg1000_rgb_apercu.png` : exports du schéma
 - `rendus/pcb_dessus.png`, `rendus/pcb_dessous.png` : rendus du PCB
 - `outils/generer_schema.py` : génère le schéma
@@ -25,31 +25,54 @@ python3 outils/verifier_netlist.py /tmp/net.net
 Points interprétés (voir aussi les notes sur le schéma) : rail +V du canal G
 connecté malgré l'absence de point sur l'original, R31 = 750 Ω, R30 = 2,7 kΩ,
 C7 = 0,47 µF/16 V, R50 = 2,7 kΩ, C5 et C15 sans valeur indiquée.
-Transistors TO-92 câblés en E-C-B (2SC945 / 2SA733 / 2SA934).
+Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2SA934.
 
-## PCB
+## PCB CMS (emplacement RF1)
 
-![Dessus](rendus/pcb_dessus.png)
+> **En cours** : placement fait (double face, zone vis Ø 9 mm autour du trou), routage pas
+> encore terminé. Les images de `rendus/` montrent encore l'ancienne version traversante.
 
-- Pistes 0,4 mm, alimentation (GND, 9V, +12V) en 0,8 mm, isolement 0,25 mm, vias 0,8/0,4 mm.
-- Plans de masse sur les deux faces, 4 trous de fixation M3.
-- Entrées (R-Y, B-Y, Y, 9V, GND) à gauche, sorties (R, G, B, VSYNK, HSYNK, SYNK, GND) à droite.
-- Routage automatique Freerouting 2.1 : 0 connexion non routée, 1 via. DRC : aucune erreur
-  électrique (restent 2 chevauchements de sérigraphie mineurs autour de C5).
-- Empreintes : résistances 1/4 W (pas de 7,62 mm), TO-92 E-C-B, DO-35, DIP-14, ajustables
-  Bourns 3386P, condensateurs céramiques disque et chimiques radiaux, selfs radiales 7,8 mm.
+- Carte **33,11 × 45,66 mm**, 2 couches, composants **sur les deux faces** : la zone RF1
+  relevée (33,11 × 44,66 mm), rallongée de 1 mm en bas pour que la pastille de l'encoche
+  basse tienne dans le contour.
+- **4 trous oblongs métallisés 1,0 × 3,04 mm (masse)** alignés sur les encoches de la carte mère :
+  on y soude des languettes (ou des queues de composant / du fil rigide) qui traversent la
+  carte mère, ce qui donne la fixation et la masse.
+- **Trou Ø 4,8 mm** en face de celui de la carte mère, entouré d'une **zone interdite Ø 9 mm
+  sur les deux faces** (ni composant, ni piste, ni via, ni cuivre) pour la vis / colonnette
+  du boîtier. Cercle sérigraphié des deux côtés.
+- **Mini-DIN 9 femelle coudé** (CUI MD-90S ou équivalent) au bord arrière (haut de la carte),
+  **brochage Mega Drive 2** : 1 B, 2 +5V, 3 G, 4 CVBS, 5 CSYNC, 6 audio mono, 7 R,
+  8 audio G, 9 audio D, blindage = masse. L'audio mono est envoyée sur 6, 8 et 9.
+  Le brochage vient du schéma du projet 9DIN2VGA ; le pastillage de l'empreinte MD-90S du
+  projet jaguar-av-to-genesis-2-av (MIT). **À vérifier avec la fiche technique du connecteur
+  acheté avant fabrication.**
+- Pastilles à câbler (bord bas) : R-Y, B-Y, Y, 9V, GND ×2, +5V, CVBS, AUDIO
+  (+5 V, vidéo composite et son viennent de la carte mère par fils). VSYNK et HSYNK restent
+  en pastilles de test.
+- Face dessus : mini-DIN, alimentation TL497 (SOIC-14, 2 selfs Bourns SRN4018 220 µH,
+  2 chimiques 220 µF/16 V 6,3 × 5,4 mm), ajustables Bourns 3314J, séparateur de synchro.
+  Face dessous : canaux R, G, B (0603, SOT-23, SOD-323) — rien de plus haut que ~1,1 mm.
+- Équivalences CMS : 2SC945 → BC847C, 2SA733 → BC857C, 2SA934 → PBSS5240T,
+  1SSA136 → 1N4148WS (BAT54WS pour D8/D9 du hacheur), RD6.2 → BZX384-C6V2,
+  TL497CN → TL497ACD, C7 0,47 µF en céramique 0603. Brochage SOT-23 : B=1, E=2, C=3.
+- Règles : pistes 0,2 mm (alimentation 0,3 mm), isolement 0,2 mm, vias 0,6/0,3 mm,
+  plans de masse sur les deux faces. Repères sur les couches Fab (plan de montage).
+- Empreintes du projet : `SG1000_RGB.pretty` (générées par `outils/generer_empreintes.py`).
 
 Régénérer (KiCad 7, Java 21, Freerouting 2.1) :
 
 ```bash
 kicad-cli sch export netlist -o /tmp/net.net sg1000_rgb.kicad_sch
 python3 outils/generer_pcb.py placer /tmp/net.net sg1000_rgb.kicad_sch sg1000_rgb.kicad_pcb /tmp/board.dsn
-java -jar freerouting-2.1.0.jar -de /tmp/board.dsn -do /tmp/board.ses -mp 40 --gui.enabled=false
+java -jar freerouting-2.1.0.jar -de /tmp/board.dsn -do /tmp/board.ses -mp 60 --gui.enabled=false
 python3 outils/generer_pcb.py router sg1000_rgb.kicad_pcb /tmp/board.ses
 python3 outils/rendu_pcb.py sg1000_rgb.kicad_pcb rendus
 ```
 
-## Emplacement RF1 (version CMS à venir)
+La version précédente, tout traversant (134,5 × 94,9 mm), est dans l'historique git (commit 6ecc655).
+
+## Relevé de l'emplacement RF1
 
 La carte doit tenir à la place du modulateur RF d'origine (RF1, en haut à gauche de la
 carte mère). Relevé sur le Gerber de la carte mère (`gabarit_rf1.kicad_pcb`,

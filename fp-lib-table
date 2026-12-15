@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "SG1000_RGB")(type "KiCad")(uri "${KIPRJMOD}/SG1000_RGB.pretty")(options "")(descr "Empreintes du projet"))
+)

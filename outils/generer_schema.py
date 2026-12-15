@@ -34,7 +34,10 @@ PINS = {
     "GND":  {"1": (0, 0)},
     "FLAG": {"1": (0, 0)},
     "TL497": {},
+    "MDIN": {"SH": (0, 70)},
 }
+for n in range(1, 10):
+    PINS["MDIN"][str(n)] = (-40, -50 + 10 * (n - 1))
 for n in range(1, 8):
     PINS["TL497"][str(n)] = (-120 + 40 * (n - 1), 70)
 for i, n in enumerate([14, 13, 12, 11, 10, 9, 8]):
@@ -113,9 +116,9 @@ def build_lib():
     npn_arrow = poly([(2.286, -2.413), (1.593, -1.564), (1.191, -2.368), (2.286, -2.413)], True)
     pnp_arrow = poly([(-0.318, 1.111), (0.377, 1.961), (0.779, 1.157), (-0.318, 1.111)], True)
     L.append(libsym("NPN", qb + [npn_arrow],
-                    [pin("3", -5.08, 0, 0, 3.81, "B"), pin("2", 2.54, 5.08, 270, 2.54, "C"), pin("1", 2.54, -5.08, 90, 2.54, "E")], "TR"))
+                    [pin("1", -5.08, 0, 0, 3.81, "B"), pin("3", 2.54, 5.08, 270, 2.54, "C"), pin("2", 2.54, -5.08, 90, 2.54, "E")], "TR"))
     L.append(libsym("PNP", qb + [pnp_arrow],
-                    [pin("3", -5.08, 0, 0, 3.81, "B"), pin("1", 2.54, 5.08, 270, 2.54, "E"), pin("2", 2.54, -5.08, 90, 2.54, "C")], "TR"))
+                    [pin("1", -5.08, 0, 0, 3.81, "B"), pin("2", 2.54, 5.08, 270, 2.54, "E"), pin("3", 2.54, -5.08, 90, 2.54, "C")], "TR"))
     L.append(libsym("PAD", ["(rectangle (start -1.27 1.27) (end 1.27 -1.27) %s)" % ST],
                     [pin("1", -2.54, 0, 0, 1.27)], "J"))
     L.append(libsym("GND", [poly([(0, 0), (0, -1.27)]), poly([(-1.905, -1.27), (1.905, -1.27)]),
@@ -130,7 +133,14 @@ def build_lib():
         tp.append(pin(n, x, y, 90 if y < 0 else 270, 2.54, name=n))
     L.append(libsym("TL497", ["(rectangle (start -34.29 15.24) (end 34.29 -15.24) %s)" % ST], tp,
                     "IC", show_pin_names=True, name_offset=0.762))
+    mp = [pin("SH", 0, -mm(70), 90, 2.54, name="SH")]
+    for n in range(1, 10):
+        mp.append(pin(str(n), -mm(40), mm(50 - 10 * (n - 1)), 0, 2.54, name=MDIN_NAMES[n]))
+    L.append(libsym("MDIN", ["(rectangle (start -7.62 15.24) (end 5.08 -15.24) %s)" % ST], mp,
+                    "J", show_pin_names=True, show_pin_numbers=True, name_offset=0.762))
     return "\n".join(L)
+
+MDIN_NAMES = {1: "B", 2: "+5V", 3: "G", 4: "CVBS", 5: "CSYNC", 6: "AUD", 7: "R", 8: "AUD_L", 9: "AUD_R"}
 
 # ---------------------------------------------------------------- schema
 comps = {}      # ref -> dict
@@ -189,7 +199,7 @@ def channel(dy, m, rail_x0):
     C(m["Dz"], "DZ", 665, y(185), 0, "RD6.2")
     C(m["Rs"], "R", 820, y(100), 90, "68")
     C(m["Rl"], "R", 775, y(135), 0, "1K")
-    C(m["Jout"], "PAD", 880, y(100), 0, m["out"], side="R")
+    labels.append((m["out"], 870, y(100), 0, "output"))
     C(m["Jin"], "PAD", 60, y(205), 180, m["in"], side="L")
     G(265, y(65)); G(350, y(270)); G(385, y(240)); G(475, y(195)); G(775, y(150)); G(125, y(245))
     # rail
@@ -203,7 +213,7 @@ def channel(dy, m, rail_x0):
     W(m["Q2"] + ".3", m["Re2"] + ".1")
     W(m["Q3"] + ".3", (600, y(150)), m["Cz"] + ".1"); W((600, y(150)), (600, y(185)), m["Dz"] + ".1")
     W(m["Q4"] + ".2", (730, y(100)), (730, y(150)), (730, y(185)), m["Dz"] + ".2"); W(m["Cz"] + ".2", (730, y(150)))
-    W((730, y(100)), (775, y(100)), m["Rs"] + ".1"); W(m["Rs"] + ".2", m["Jout"] + ".1"); W((775, y(100)), m["Rl"] + ".1")
+    W((730, y(100)), (775, y(100)), m["Rs"] + ".1"); W(m["Rs"] + ".2", (870, y(100))); W((775, y(100)), m["Rl"] + ".1")
     W(m["Rbias"] + ".2", (300, y(145)), m["Q1"] + ".1"); W((300, y(145)), (300, y(205)), (300, y(245)))
     W(m["Rin"] + ".2", (300, y(205))); W(m["Ry"] + ".2", (300, y(245)))
     W(m["D"] + ".1", (350, y(205)), m["Re1"] + ".1"); W((350, y(205)), (385, y(205)), m["Ce"] + ".1")
@@ -258,7 +268,7 @@ C("C6", "C", 940, 750, 90, "0.1")
 C("D7", "DZ", 940, 785, 0, "RD6.2")
 C("R35", "R", 1080, 715, 90, "68")
 C("R36", "R", 1035, 750, 0, "1K"); G(1035, 765)
-C("J6", "PAD", 1140, 715, 0, "G", side="R")
+labels.append(("G", 1130, 715, 0, "output"))
 G(530, 590)
 
 W((265, 620), (990, 620), "TR14.3")                      # rail G
@@ -280,7 +290,7 @@ W("TR12.3", "R33.1")
 W("R34.2", (895, 675), "TR13.2"); W((895, 675), "TR14.1")
 W("TR13.3", (895, 750), "C6.1"); W((895, 750), (895, 785), "D7.1")
 W("TR14.2", (990, 715), (990, 750), (990, 785), "D7.2"); W("C6.2", (990, 750))
-W((990, 715), (1035, 715), "R35.1"); W("R35.2", "J6.1"); W((1035, 715), "R36.1")
+W((990, 715), (1035, 715), "R35.1"); W("R35.2", (1130, 715)); W((1035, 715), "R36.1")
 
 # ======================= entree Y + synchro ===============================
 C("J3", "PAD", 60, 850, 180, "Y", side="L")
@@ -292,7 +302,7 @@ C("R39", "R", 350, 980, 0, "3.3K"); G(350, 995)
 C("TR16", "PNP", 475, 955, 0, "2SA733", False)
 C("R40", "R", 485, 900, 0, "750")
 C("R41", "R", 485, 1010, 0, "1K"); G(485, 1025)
-C("J9", "PAD", 550, 985, 0, "SYNK", side="R")
+labels.append(("SYNK", 540, 985, 0, "output"))
 C("R42", "R", 750, 900, 0, "470")
 C("R43", "R", 750, 955, 0, "100"); G(750, 970)
 C("J7", "PAD", 830, 875, 0, "VSYNK", side="R")
@@ -305,12 +315,24 @@ W("C7.1", (300, 920), "TR15.1"); W((300, 920), "R38.1")
 W("TR15.3", (350, 875), (485, 875), (750, 875), "J7.1")
 W((485, 875), "R40.1"); W("R40.2", "TR16.3")
 W("TR15.2", (350, 955), "R39.1"); W((350, 955), "TR16.1")
-W("TR16.2", (485, 985), "R41.1"); W((485, 985), "J9.1")
+W("TR16.2", (485, 985), "R41.1"); W((485, 985), (540, 985))
 W((750, 875), "R42.1"); W("R42.2", (750, 930), "R43.1"); W((750, 930), "J8.1")
 
 # ligne verticale d'alimentation (+V) : rail haut -> rail B -> rail G -> VSYNK
 W((750, 20), (750, 320)); W((750, 320), (750, 620)); W((750, 620), (750, 875))
 W((750, 20), (1470, 20))                                # rail haut -> sortie regulateur
+
+# ======================= connecteur mini-DIN 9 (brochage Mega Drive 2) =====
+C("J13", "MDIN", 1350, 700, 0, "MiniDIN-9 (MD2)")
+G(1350, 785)
+W("J13.SH", (1350, 785))
+for n, (kind, name) in {1: ("L", "B"), 2: ("P", "+5V"), 3: ("L", "G"), 4: ("P", "CVBS"), 5: ("L", "SYNK"),
+                        6: ("L", "AUDIO"), 7: ("L", "R"), 8: ("L", "AUDIO"), 9: ("P", "AUDIO")}.items():
+    yy = PINS["MDIN"][str(n)][1] + 700
+    W("J13.%d" % n, (1270, yy))
+    if kind == "L": labels.append((name, 1270, yy, 180, "input" if name != "AUDIO" else "passive"))
+    else: C({2: "J14", 4: "J15", 9: "J16"}[n], "PAD", 1260, yy, 180, name, side="L")
+W((1290, 720), (1290, 730))                              # audio mono -> G et D
 
 # 9V / GND (bas gauche)
 C("J10", "PAD", 60, 1045, 180, "9V", side="L")
@@ -374,16 +396,21 @@ texts[_m[3]:] = [(t, x + RS, y, sz, bo) for t, x, y, sz, bo in texts[_m[3]:]]
 ncs[_m[4]:] = [(x + RS, y) for x, y in ncs[_m[4]:]]
 
 # ======================= textes ===========================================
-for k, (a, b) in enumerate((("TR1,2,3,5,6,7,9,10,11,12,13", "2SC945"), ("TR4,8,14,15,16", "2SA733"),
-                             ("TR17", "2SA934"), ("D1,3,5,6,8,9", "1SSA136"))):
-    T(a, 1000, 850 + 25 * k, 1.8); T(b, 1320, 850 + 25 * k, 1.8)
+for k, (a, b) in enumerate((("TR1,2,3,5,6,7,9,10,11,12,13", "BC847C  (2SC945)"), ("TR4,8,14,15,16", "BC857C  (2SA733)"),
+                             ("TR17", "PBSS5240T  (2SA934)"), ("D1,3,5,6", "1N4148WS  (1SSA136)"),
+                             ("D8,9", "BAT54WS  (1SSA136)"))):
+    T(a, 1000, 830 + 22 * k, 1.8); T(b, 1320, 830 + 22 * k, 1.8)
 T("SUB P.C.B. CIRCUIT for RGB", 1000, 955, 3.5, True)
 NOTES = ("Notes de transcription :\n"
   "- Rail +V du canal G : pas de point de jonction sur l'original au croisement avec\n"
   "  la verticale +V ; connecte ici (sinon le canal G ne serait pas alimente).\n"
   "- C5 et le condensateur d'emetteur de TR9 (nomme C15 ici) : valeur non indiquee.\n"
   "- R30 lu \"27K\" sur l'original, interprete 2.7K (comme R5/R15).\n"
-  "- C7 note \"047/16V\" = 0.47uF/16V.   R50 = 2.7K.")
+  "- C7 note \"047/16V\" = 0.47uF/16V (ceramique 0603 en CMS).   R50 = 2.7K.\n"
+  "- Version CMS : SOT-23 (B=1, E=2, C=3), SOD-323, 0603, TL497 en SOIC-14.\n"
+  "- J13 : mini-DIN 9 brochage Mega Drive 2 (1 B, 2 +5V, 3 G, 4 CVBS, 5 CSYNC,\n"
+  "  6 audio mono, 7 R, 8/9 audio G/D, blindage = masse). +5V, CVBS et audio\n"
+  "  arrivent par fils (pastilles J14/J15/J16) depuis la carte mere.")
 
 # ---------------------------------------------------------------- post-traitement fils
 def on_interior(p, w):
@@ -421,24 +448,33 @@ def eff(size=1.27, just=None, hide=False, bold=False):
     if hide: s += " hide"
     return s + ")"
 
-# numero de broche ecrit dans le fichier (transistors : interne 1=B,3=E -> fichier 3=B,1=E)
+# numero de broche ecrit dans le fichier (transistors SOT-23 : B=1, E=2, C=3 ;
+# interne NPN 2=C 3=E, PNP 3=E 2=C)
 def pnum(c, num):
-    if c["sym"] in ("NPN", "PNP"): return {"1": "3", "3": "1"}.get(num, num)
+    if c["sym"] in ("NPN", "PNP"): return {"2": "3", "3": "2"}.get(num, num)
     return num
 
+# version CMS (0603, double face) : equivalents des composants d'origine
+SMD_VAL = {"2SC945": "BC847C", "2SA733": "BC857C", "2SA934": "PBSS5240T", "1SSA136": "1N4148WS",
+           "RD6.2": "BZX384-C6V2", "TL497CN": "TL497ACD", "0.47µ/16V": "0.47µ"}
+SMD_VAL_REF = {"D8": "BAT54WS", "D9": "BAT54WS"}   # diodes de roue libre du hacheur : Schottky
+
+def value(c):
+    return SMD_VAL_REF.get(c["ref"], SMD_VAL.get(c["val"], c["val"]))
+
 def footprint(c):
-    s, v, r = c["sym"], c["val"], c["ref"]
-    if s == "R": return "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-    if s in ("RV", "POT"): return "Potentiometer_THT:Potentiometer_Bourns_3386P_Vertical"
-    if s == "C": return ("Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm" if v == "0.1"
-                         else "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm")
-    if s == "CP": return ("Capacitor_THT:CP_Radial_D8.0mm_P3.50mm" if r in ("C10", "C11")
-                          else "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm")
-    if s in ("D", "DZ"): return "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
-    if s in ("NPN", "PNP"): return "Package_TO_SOT_THT:TO-92_Inline"
-    if s == "L": return "Inductor_THT:L_Radial_D7.8mm_P5.00mm_Fastron_07HCP"
-    if s == "TL497": return "Package_DIP:DIP-14_W7.62mm"
-    if s == "PAD": return "TestPoint:TestPoint_THTPad_2.0x2.0mm_Drill1.0mm"
+    s, r = c["sym"], c["ref"]
+    if s == "R": return "Resistor_SMD:R_0603_1608Metric"
+    if s in ("RV", "POT"): return "Potentiometer_SMD:Potentiometer_Bourns_3314J_Vertical"
+    if s == "C": return "Capacitor_SMD:C_0603_1608Metric"
+    if s == "CP": return ("Capacitor_SMD:CP_Elec_6.3x5.4" if r in ("C10", "C11")
+                          else "Capacitor_SMD:C_0603_1608Metric")
+    if s in ("D", "DZ"): return "Diode_SMD:D_SOD-323"
+    if s in ("NPN", "PNP"): return "Package_TO_SOT_SMD:SOT-23"
+    if s == "L": return "Inductor_SMD:L_Bourns-SRN4018"
+    if s == "TL497": return "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+    if s == "PAD": return "TestPoint:TestPoint_Pad_1.5x1.5mm"
+    if s == "MDIN": return "SG1000_RGB:MiniDIN-9_CUI_MD-90S"
     return ""
 
 def field_pos(c):
@@ -460,6 +496,8 @@ def field_pos(c):
         return (x, y + 12, None), ((x + 6, y + 2, "left") if c["side"] == "R" else (x - 6, y + 2, "right"))
     if s == "TL497":
         return (x - 25, y, None), (x + 25, y, None)
+    if s == "MDIN":
+        return (x - 5, y - 72, None), (x - 5, y - 65, None)
     return (x, y + 20, None), (x, y + 25, None)
 
 out = []
@@ -498,7 +536,7 @@ for ref, c in comps.items():
         rj, vj = sw[rj], sw[vj]
     if c["sym"] == "PAD": c["sr"] = False   # l'original n'affiche pas de repere sur les pastilles
     s += '    (property "Reference" "%s" (at %s %s %d) %s)\n' % (ref, f(mx(rx)), f(my(ry)), fa, eff(1.27, rj, not c["sr"]))
-    s += '    (property "Value" "%s" (at %s %s %d) %s)\n' % (c["val"], f(mx(vx)), f(my(vy)), fa, eff(1.27, vj, not c["sv"]))
+    s += '    (property "Value" "%s" (at %s %s %d) %s)\n' % (value(c), f(mx(vx)), f(my(vy)), fa, eff(1.27, vj, not c["sv"]))
     s += '    (property "Footprint" "%s" (at %s %s 0) %s)\n' % (footprint(c), f(mx(c["x"])), f(my(c["y"])), eff(hide=True))
     s += '    (property "Datasheet" "" (at %s %s 0) %s)\n' % (f(mx(c["x"])), f(my(c["y"])), eff(hide=True))
     for num in PINS[c["sym"]]:
