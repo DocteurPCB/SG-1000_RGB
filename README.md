@@ -29,8 +29,9 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
 
 ## PCB CMS (emplacement RF1)
 
-> **En cours** : placement fait (double face, zone vis Ø 9 mm autour du trou), routage pas
-> encore terminé. Les images de `rendus/` montrent encore l'ancienne version traversante.
+> **Routage terminé** : DRC KiCad sans erreur électrique (0 liaison manquante, 0 défaut
+> d'isolement, 0 défaut cuivre/bord). Restent des avertissements de sérigraphie
+> (textes de 0,7 mm, chevauchements) et 8 pastilles de masse à une seule branche thermique.
 
 - Carte **33,11 × 45,66 mm**, 2 couches, composants **sur les deux faces** : la zone RF1
   relevée (33,11 × 44,66 mm), rallongée de 1 mm en bas pour que la pastille de l'encoche
@@ -56,8 +57,12 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
 - Équivalences CMS : 2SC945 → BC847C, 2SA733 → BC857C, 2SA934 → PBSS5240T,
   1SSA136 → 1N4148WS (BAT54WS pour D8/D9 du hacheur), RD6.2 → BZX384-C6V2,
   TL497CN → TL497ACD, C7 0,47 µF en céramique 0603. Brochage SOT-23 : B=1, E=2, C=3.
-- Règles : pistes 0,2 mm (alimentation 0,3 mm), isolement 0,2 mm, vias 0,6/0,3 mm,
-  plans de masse sur les deux faces. Repères sur les couches Fab (plan de montage).
+- Règles : pistes 0,15 mm (alimentation 0,3 mm), isolement 0,13 mm, vias 0,5/0,25 mm,
+  cuivre–bord 0,25 mm (dans les capacités standard JLCPCB / PCBWay en 2 couches),
+  plans de masse sur les deux faces avec vias de couture. Repères sur les couches Fab
+  (plan de montage).
+- C10 (220 µF, sur le +12 V comme J7) est placé en bas à gauche pour libérer le côté droit,
+  où passent les liaisons mini-DIN → pastilles.
 - Empreintes du projet : `SG1000_RGB.pretty` (générées par `outils/generer_empreintes.py`).
 
 Régénérer (KiCad 7, Java 21, Freerouting 2.1) :
@@ -66,9 +71,16 @@ Régénérer (KiCad 7, Java 21, Freerouting 2.1) :
 kicad-cli sch export netlist -o /tmp/net.net sg1000_rgb.kicad_sch
 python3 outils/generer_pcb.py placer /tmp/net.net sg1000_rgb.kicad_sch sg1000_rgb.kicad_pcb /tmp/board.dsn
 java -jar freerouting-2.1.0.jar -de /tmp/board.dsn -do /tmp/board.ses -mp 30 -inc Masse --gui.enabled=false
-python3 outils/generer_pcb.py router sg1000_rgb.kicad_pcb /tmp/board.ses
+python3 outils/generer_pcb.py router sg1000_rgb.kicad_pcb /tmp/board.ses   # ~8 min
 python3 outils/rendu_pcb.py sg1000_rgb.kicad_pcb rendus
 ```
+
+Freerouting 2.1 écrit parfois un SES incomplet (il recharge en cours de route d'anciennes
+versions de la carte qui perdent des pistes, tout en les comptant comme routées). L'étape
+`router` compense : elle supprime les résidus signalés par le DRC, puis
+`outils/reparer_routage.py` (routeur A* sur grille de 0,1 mm, avec arrachage/reroutage des
+nets voisins si besoin) complète les liaisons manquantes et relie les îlots de masse. Si
+Freerouting n'arrive pas à 0 non routé, relancer : son résultat varie d'une exécution à l'autre.
 
 La version précédente, tout traversant (134,5 × 94,9 mm), est dans l'historique git (commit 6ecc655).
 
