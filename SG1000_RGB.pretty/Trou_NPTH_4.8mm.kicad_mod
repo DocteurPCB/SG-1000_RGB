@@ -6,7 +6,7 @@
     (effects (font (size 1 1) (thickness 0.15))))
   (fp_text value "Trou 4.8" (at 0 3.5) (layer "F.Fab") hide
     (effects (font (size 1 1) (thickness 0.15))))
-  (pad "" np_thru_hole circle (at 0 0) (size 4.8 4.8) (drill 4.8) (layers "*.Cu" "*.Mask") (tstamp 8a346d4f-b25c-472b-9c4c-b08ad2012d93))
-  (fp_circle (center 0 0) (end 2.9 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (tstamp 3efa0c52-3411-44a3-8427-e0552d5715ed))
-  (fp_circle (center 0 0) (end 2.7 0) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS") (tstamp 3be30e84-0821-4b71-8f91-183edb3c126e))
+  (pad "" np_thru_hole circle (at 0 0) (size 4.8 4.8) (drill 4.8) (layers "*.Cu" "*.Mask") (tstamp 5b38f4ca-a1d9-4648-8abf-0e97d7b55e1c))
+  (fp_circle (center 0 0) (end 2.9 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (tstamp 9e0490a6-97fb-4a2b-a719-cd19ea046924))
+  (fp_circle (center 0 0) (end 2.7 0) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS") (tstamp 256e3809-47e8-41fb-a1be-aed65a01c508))
 )

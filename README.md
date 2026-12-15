@@ -65,7 +65,7 @@ Régénérer (KiCad 7, Java 21, Freerouting 2.1) :
 ```bash
 kicad-cli sch export netlist -o /tmp/net.net sg1000_rgb.kicad_sch
 python3 outils/generer_pcb.py placer /tmp/net.net sg1000_rgb.kicad_sch sg1000_rgb.kicad_pcb /tmp/board.dsn
-java -jar freerouting-2.1.0.jar -de /tmp/board.dsn -do /tmp/board.ses -mp 60 --gui.enabled=false
+java -jar freerouting-2.1.0.jar -de /tmp/board.dsn -do /tmp/board.ses -mp 30 -inc Masse --gui.enabled=false
 python3 outils/generer_pcb.py router sg1000_rgb.kicad_pcb /tmp/board.ses
 python3 outils/rendu_pcb.py sg1000_rgb.kicad_pcb rendus
 ```

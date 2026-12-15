@@ -1,0 +1,12 @@
+(footprint "Trou_Vis_4.8mm_GND" (version 20221018) (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Trou de fixation metallise 4.8 mm (vis traversant la carte mere SG-1000), couronne 8 mm reliee a la masse, place libre 9 mm pour la tete")
+  (attr through_hole)
+  (fp_text reference "REF**" (at 0 -5.2) (layer "F.SilkS") hide
+    (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "Vis" (at 0 5.2) (layer "F.Fab") hide
+    (effects (font (size 1 1) (thickness 0.15))))
+  (pad "1" thru_hole circle (at 0 0) (size 8 8) (drill 4.8) (layers "*.Cu" "*.Mask") (tstamp ecbf4309-ef3a-4508-9366-c7ecb21feb67))
+  (fp_circle (center 0 0) (end 4.5 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (tstamp cc92e7a0-9b97-4432-89b1-35e1b5ae13e2))
+  (fp_circle (center 0 0) (end 4.5 0) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd") (tstamp 14cfe7a6-7951-452b-804f-9e8b37be9a4d))
+)

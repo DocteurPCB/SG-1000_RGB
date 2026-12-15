@@ -36,6 +36,13 @@ s += txt("reference", "REF**", 0, -2.8, "F.SilkS", True) + txt("value", "GND", 0
 s += '  (pad "1" thru_hole oval (at 0 0) (size 3.84 1.8) (drill oval 3.04 1) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % U()
 s += rect(-2.2, -1.15, 2.2, 1.15, "F.CrtYd", 0.05)
 save("Languette_GND_Oblong_1.0x3.04", s)
+# --- trou de fixation (vis) metallise 4.8 mm, couronne de masse 8 mm sur les deux faces
+s = head("Trou_Vis_4.8mm_GND", "Trou de fixation metallise 4.8 mm (vis traversant la carte mere SG-1000), couronne 8 mm reliee a la masse, place libre 9 mm pour la tete")
+s += txt("reference", "REF**", 0, -5.2, "F.SilkS", True) + txt("value", "Vis", 0, 5.2, "F.Fab", True)
+s += '  (pad "1" thru_hole circle (at 0 0) (size 8 8) (drill 4.8) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % U()
+s += '  (fp_circle (center 0 0) (end 4.5 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (tstamp %s))\n' % U()
+s += '  (fp_circle (center 0 0) (end 4.5 0) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd") (tstamp %s))\n' % U()
+save("Trou_Vis_4.8mm_GND", s)
 # --- trou non metallise 4.8 mm
 s = head("Trou_NPTH_4.8mm", "Trou non metallise 4.8 mm (en face du trou de la carte mere SG-1000)", "exclude_from_pos_files exclude_from_bom")
 s += txt("reference", "REF**", 0, -3.5, "F.SilkS", True) + txt("value", "Trou 4.8", 0, 3.5, "F.Fab", True)
