@@ -48,3 +48,17 @@ java -jar freerouting-2.1.0.jar -de /tmp/board.dsn -do /tmp/board.ses -mp 40 --g
 python3 outils/generer_pcb.py router sg1000_rgb.kicad_pcb /tmp/board.ses
 python3 outils/rendu_pcb.py sg1000_rgb.kicad_pcb rendus
 ```
+
+## Emplacement RF1 (version CMS à venir)
+
+La carte doit tenir à la place du modulateur RF d'origine (RF1, en haut à gauche de la
+carte mère). Relevé sur le Gerber de la carte mère (`gabarit_rf1.kicad_pcb`,
+`outils/gabarit_rf1.py`, `docs/gabarit_rf1.png`) :
+
+- Zone RF1 : **33,11 × 44,66 mm** (sérigraphie X 30,87…63,98, Y 44,85…89,51 dans le Gerber).
+- **Trou rond Ø 4,8 mm** : à 7,33 mm du bord gauche et 17,32 mm du bord haut.
+- **4 perçages oblongs 1,0 × 3,04 mm** (pattes du boîtier, reliés à la masse), centres
+  depuis le coin haut-gauche : haut (13,64 ; 1,67) horizontal, bas (13,54 ; 44,04)
+  horizontal, gauche (1,54 ; 22,86) vertical, droite (31,87 ; 23,01) vertical.
+- Connecteur RF1 4 broches, pas de 2,5 mm, à 2,64 mm sous le bord bas (hors zone).
+- Bord de la carte mère à 2,72 mm au-dessus de la zone.
