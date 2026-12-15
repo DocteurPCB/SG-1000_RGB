@@ -474,6 +474,10 @@ for p in ncs:
 for a, b in wires:
     out.append("  (wire (pts (xy %s %s) (xy %s %s)) (stroke (width 0) (type default)) (uuid %s))"
                % (f(mx(a[0])), f(my(a[1])), f(mx(b[0])), f(my(b[1])), U()))
+# etiquette locale nommant le rail d'alimentation (sortie TL497 ~12 V)
+for name, x, y in (("+12V", 900, 20),):
+    out.append('  (label "%s" (at %s %s 0) (fields_autoplaced) %s (uuid %s))'
+               % (name, f(mx(x)), f(my(y)), eff(1.27, "left bottom"), U()))
 for name, x, y, a, shape in labels:
     j = "left" if a == 0 else "right"
     out.append('  (global_label "%s" (shape %s) (at %s %s %d) (fields_autoplaced) %s (uuid %s)\n'
