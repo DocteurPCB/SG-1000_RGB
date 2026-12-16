@@ -670,11 +670,11 @@ def serigraphie(board):
         if ref == "J10":                                   # 9V : a droite de la pastille, hors du contour de C11
             v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); v.SetTextAngleDegrees(90)
             v.SetPosition(pcbnew.VECTOR2I(p.x + mm(2.0), p.y + mm(1.2)))
-        elif ref in ("J7", "J8"):                          # VSYNK / HSYNK : plus petits, ecartes
-            v.SetTextSize(pcbnew.VECTOR2I(mm(0.65), mm(0.65))); v.SetTextAngleDegrees(0)
+        elif ref in ("J7", "J8"):                          # VSYNK / HSYNK : ecartes de part et d autre
+            v.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); v.SetTextAngleDegrees(0)
             left = ref == "J7"
             v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_RIGHT)
-            v.SetPosition(pcbnew.VECTOR2I(mm(O[0] + (0.6 if left else 7.4)), p.y - mm(1.5)))
+            v.SetPosition(pcbnew.VECTOR2I(mm(O[0] + (0.3 if left else 8.4)), p.y - mm(1.5)))
     for d in board.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.F_SilkS and d.GetText().startswith("SG-"):
             d.SetTextAngleDegrees(0); d.SetPosition(V(5.2, 1.6))
