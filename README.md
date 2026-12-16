@@ -52,9 +52,12 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
   Le brochage vient du schéma du projet 9DIN2VGA ; le pastillage de l'empreinte MD-90S du
   projet jaguar-av-to-genesis-2-av (MIT). **À vérifier avec la fiche technique du connecteur
   acheté avant fabrication.**
-- **6 pastilles à souder (fils), alignées sur le bord bas**, à droite de l'encoche GND2,
-  pas de 2,5 mm, 1,5 × 2,5 mm, nom en sérigraphie : **R-Y, B-Y, Y** (les 3 sorties du TMS),
-  **9V**, **+5V**, **AUDIO**. La masse passe par les 4 languettes, pas de pastille GND.
+- **6 pastilles à souder (fils), alignées sur le bord bas**, 1,5 × 2,5 mm, nom en
+  sérigraphie, chacune placée au plus près de son point de raccordement sur la carte mère :
+  **R-Y, B-Y, Y** (sorties du TMS9928) en bas à gauche, au-dessus des straps R-Y / B-Y ;
+  **AUDIO** à l'aplomb de la broche 4 de RF1 et **+5V** à l'aplomb de la broche 2 ;
+  **9V** dans le coin bas droit. Les broches 1 (commutateur de canal) et 3 (vidéo RF) de RF1
+  ne servent pas. La masse passe par les 4 languettes, pas de pastille GND.
   L'audio est câblée vers le mini-DIN (broches 6, 8 et 9), le +5 V vers la broche 2.
   La broche 4 (CVBS) n'est pas câblée. VSYNK et HSYNK restent en pastilles de test.
 - Face dessus : mini-DIN, alimentation TL497 (SOIC-14, 2 selfs Bourns SRN4018 220 µH,
@@ -67,8 +70,7 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
   cuivre–bord 0,25 mm (dans les capacités standard JLCPCB / PCBWay en 2 couches),
   plans de masse sur les deux faces avec vias de couture. Repères sur les couches Fab
   (plan de montage).
-- Les deux 220 µF (C10, C11, sur le +12 V comme J7) sont en bas à gauche, pour libérer le
-  côté droit où passent les liaisons mini-DIN → pastilles.
+- Les deux 220 µF (C10, C11, sur le +12 V comme J7) sont en bas, de part et d'autre du centre.
 - Empreintes du projet : `SG1000_RGB.pretty` (générées par `outils/generer_empreintes.py`).
 
 Régénérer (KiCad 7, Java 21, Freerouting 2.1) :

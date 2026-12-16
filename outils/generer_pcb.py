@@ -275,13 +275,14 @@ def place(netf, schf, pcbf, dsnf):
     for a, b in zip(pts, pts[1:] + pts[:1]):
         s_ = pcbnew.PCB_SHAPE(board); s_.SetShape(pcbnew.SHAPE_T_SEGMENT)
         s_.SetStart(V(*a)); s_.SetEnd(V(*b)); s_.SetLayer(pcbnew.Edge_Cuts); s_.SetWidth(mm(0.1)); board.Add(s_)
-    for txt, x, y, size, lay, ang in (("SG-1000 RGB", 3.6, 11.5, 0.9, pcbnew.F_SilkS, 90),
-                                      ("MD2 mini-DIN", 3.6, 11.5, 0.8, pcbnew.B_SilkS, 90)):
+    for txt, x, y, size, lay, ang in (("SG-1000 RGB", 5.2, 1.6, 0.9, pcbnew.F_SilkS, 0),
+                                      ("MD2 mini-DIN", 5.5, 44.6, 0.8, pcbnew.B_SilkS, 0)):
         t = pcbnew.PCB_TEXT(board); t.SetText(txt); t.SetLayer(lay); t.SetPosition(V(x, y))
         t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(0.15))
         t.SetTextAngleDegrees(ang)
         if lay == pcbnew.B_SilkS: t.SetMirrored(True)
         board.Add(t)
+    serigraphie(board)
     pcbnew.SaveBoard(pcbf, board)
     ok = pcbnew.ExportSpecctraDSN(board, dsnf)
     fix_dsn(dsnf)
@@ -659,7 +660,46 @@ def route(pcbf, sesf, dsn_suite=None):
     print("vias de couture de masse : %d" % ns)
     pcbnew.SaveBoard(pcbf, board)
     regles_projet(pcbf)
+    police(pcbf)
     print("%d segments, %d vias importes ; connexions non routees : %d" % (nt, nv, un))
 
+def serigraphie(board):
+    """Positions des textes, calées pour la police TrueType (plus large que la police KiCad)."""
+    for fp in board.GetFootprints():
+        ref = fp.GetReference(); v = fp.Value(); p = fp.GetPosition()
+        if ref == "J10":                                   # 9V : a droite de la pastille, hors du contour de C11
+            v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); v.SetTextAngleDegrees(90)
+            v.SetPosition(pcbnew.VECTOR2I(p.x + mm(2.0), p.y + mm(1.2)))
+        elif ref in ("J7", "J8"):                          # VSYNK / HSYNK : plus petits, ecartes
+            v.SetTextSize(pcbnew.VECTOR2I(mm(0.65), mm(0.65))); v.SetTextAngleDegrees(0)
+            left = ref == "J7"
+            v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+            v.SetPosition(pcbnew.VECTOR2I(mm(O[0] + (0.6 if left else 7.4)), p.y - mm(1.5)))
+    for d in board.GetDrawings():
+        if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.F_SilkS and d.GetText().startswith("SG-"):
+            d.SetTextAngleDegrees(0); d.SetPosition(V(5.2, 1.6))
+        if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.B_SilkS and d.GetText().startswith("MD2"):
+            d.SetTextAngleDegrees(0); d.SetPosition(V(5.5, 44.6))     # bande libre en bas a gauche
+
+POLICE = "DFMaruGothic Pro-5 W9"   # police TrueType du serigraphie (a installer sur le poste)
+
+def police(pcbf, face=POLICE):
+    """Sérigraphie : police TrueType, et les chiffres 1 et 0 écrits I et O."""
+    board = pcbnew.LoadBoard(pcbf); serigraphie(board); pcbnew.SaveBoard(pcbf, board)
+    s = open(pcbf).read(); out = []; pos = 0
+    for m in re.finditer(r'\((gr_text|fp_text)( \w+)? "((?:[^"\\]|\\.)*)"', s):
+        e = s.find("(effects", m.end()); seg = s[m.start():e]
+        if "SilkS" not in seg or " hide" in seg: continue
+        f = s.find("(font", e) + len("(font")
+        out.append(s[pos:m.start(3)])
+        out.append(m.group(3).replace("1", "I").replace("0", "O"))
+        out.append(s[m.end(3):f])
+        if not s[f:f + 7] == " (face ": out.append(' (face "%s")' % face)
+        pos = f
+    out.append(s[pos:]); open(pcbf, "w").write("".join(out))
+    board = pcbnew.LoadBoard(pcbf); pcbnew.SaveBoard(pcbf, board)   # ecrit le render_cache
+    regles_projet(pcbf)
+
+
 if __name__ == "__main__":
-    {"placer": place, "router": route}[sys.argv[1]](*sys.argv[2:])
+    {"placer": place, "router": route, "police": police}[sys.argv[1]](*sys.argv[2:])
