@@ -432,6 +432,7 @@ def stitch(board, gnd, pitch=1.0, spacing=2.2, via=0.5, drill=0.25):
                 placed.append((x, y))
     return len(placed)
 
+
 def remove_dangling(board, max_rounds=60):
     """Supprime les vias et bouts de piste que le DRC de KiCad signale comme non relies
     (residus de Freerouting ou des reroutages), jusqu'a disparition. Renvoie (carte rechargee, nombre)."""
@@ -578,9 +579,10 @@ def route(pcbf, sesf, dsn_suite=None):
     netout = [x for x in routes if isinstance(x, list) and x[0] == "network_out"][0]
     layers = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
     nt, nv = 0, 0
+    old_vias = [(pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y))
+                for v in board.GetTracks() if v.Type() == pcbnew.PCB_VIA_T]
     for net in netout[1:]:
-        if net[1] == "GND": continue           # vias de masse deja sur la carte (non routees par Freerouting)
-        ni = board.FindNet(net[1])
+        ni = board.FindNet(net[1])             # la masse aussi, si Freerouting l'a routee (sans -inc Masse)
         for el in net[2:]:
             if el[0] == "wire":
                 path = el[1]
@@ -592,6 +594,8 @@ def route(pcbf, sesf, dsn_suite=None):
                     t.SetStart(pcbnew.VECTOR2I(mm(a[0]), mm(a[1]))); t.SetEnd(pcbnew.VECTOR2I(mm(b[0]), mm(b[1])))
                     t.SetWidth(mm(w)); t.SetLayer(lay); t.SetNet(ni); board.Add(t); nt += 1
             elif el[0] == "via":
+                vx, vy = float(el[2]) * scale, -float(el[3]) * scale
+                if any(abs(vx - a) < 0.02 and abs(vy - b) < 0.02 for a, b in old_vias): continue   # via d'eventail deja posee
                 dia, drill = vias_def.get(el[1], (0.5, 0.25))
                 v = pcbnew.PCB_VIA(board)
                 v.SetPosition(pcbnew.VECTOR2I(mm(float(el[2]) * scale), mm(-float(el[3]) * scale)))
