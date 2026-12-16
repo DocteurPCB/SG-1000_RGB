@@ -4,6 +4,10 @@ Transcription KiCad d'un schéma d'origine : décodeur différence de couleur
 (R-Y, B-Y, Y) vers RGB, avec séparateur de synchro et alimentation à découpage
 TL497 (9 V → ~12 V).
 
+Principe : on remplace le TMS9918 d'origine (sortie composite) par un TMS9928, qui sort
+Y, R-Y et B-Y ; cette carte, posée à la place du modulateur RF1, les décode en RGB pour une
+prise mini-DIN 9 type Mega Drive 2. Pas de composite (broche 4 non câblée).
+
 - `sg1000_rgb.kicad_sch` : schéma (format KiCad 7, s'ouvre dans KiCad 8/9)
 - `sg1000_rgb.kicad_pcb` : circuit imprimé CMS 2 couches, 33,11 × 45,66 mm, à la place du modulateur RF1
 - `sg1000_rgb.pdf`, `sg1000_rgb_apercu.png` : exports du schéma
