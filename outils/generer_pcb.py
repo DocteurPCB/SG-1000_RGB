@@ -70,10 +70,10 @@ SLOTS = {"GND1": (13.641, 1.673, 0), "GND2": (13.541, 44.038, 0),      # encoche
 HOLE = (7.33, 17.315)                                                  # trou 4.8 mm de la carte mere
 HOLE_KEEPOUT = 9.0     # place libre pour la tete de vis + rondelle : aucun composant dans ce diametre
 MDIN = (25.0, 6.15)                                                    # face avant au ras du bord arriere
-# pastilles a fil au bord bas (abscisse du centre) : R-Y/B-Y/Y au-dessus des points R-Y/B-Y de la carte
-# mere (coin bas-gauche), AUDIO et +5V a l'aplomb des broches 4 et 2 du connecteur RF1 d'origine
-# (1,64 mm sous le bord), 9V dans le coin (il ne vient pas de RF1)
-EDGE_X = {"J1": 2.0, "J2": 4.5, "J3": 7.0, "J16": 16.68, "J14": 21.68, "J10": 30.0}
+# pastilles a fil au bord bas (abscisse du centre) : AUDIO et +5V a l'aplomb des broches 4 et 2 du
+# connecteur RF1 d'origine (1,64 mm sous le bord), 9V entre les deux (vers IC1, juste au-dessus),
+# R-Y/B-Y/Y a droite, pres de leurs composants
+EDGE_X = {"J16": 16.68, "J10": 19.18, "J14": 21.68, "J1": 24.18, "J2": 26.68, "J3": 29.18}
 EDGE_PADS = list(EDGE_X)
 REG = {"IC1", "L1", "L2", "C10", "C11", "TR17", "D8", "D9", "R44", "R45", "R46", "R47", "R48", "C8", "C9"}
 SYNC = {"TR15", "TR16", "R37", "R38", "R39", "R40", "R41", "R42", "R43", "C7"}
@@ -88,7 +88,7 @@ TOP_INIT = {"VR1": (3.3, 5.5, 0), "VR2": (8.8, 6.6, 0), "VR3": (14.6, 7.6, 0),
             "L1": (19.8, 15.8, 0), "L2": (25.4, 15.8, 0), "R44": (30.8, 14.2, 0), "R45": (30.8, 16.2, 0),
             "R48": (30.8, 18.2, 0), "D8": (20.0, 20.0, 0), "D9": (24.0, 20.0, 0), "TR17": (28.3, 21.3, 0),
             "IC1": (21.6, 28.6, 90), "R46": (28.2, 25.8, 0), "R47": (28.2, 27.8, 0), "C9": (28.2, 29.8, 0),
-            "C8": (28.2, 31.8, 0), "C11": (28.0, 37.6, 90), "C10": (11.0, 37.6, 90)}
+            "C8": (28.2, 31.8, 0), "C11": (3.7, 39.4, 90), "C10": (11.0, 37.9, 90)}
 
 def V(x, y): return pcbnew.VECTOR2I(mm(O[0] + x), mm(O[1] + y))
 
@@ -667,21 +667,23 @@ def serigraphie(board):
     """Positions des textes, calées pour la police TrueType (plus large que la police KiCad)."""
     for fp in board.GetFootprints():
         ref = fp.GetReference(); v = fp.Value(); p = fp.GetPosition()
-        if ref == "J10":                                   # 9V : a droite de la pastille, hors du contour de C11
-            v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); v.SetTextAngleDegrees(90)
-            v.SetPosition(pcbnew.VECTOR2I(p.x + mm(2.0), p.y + mm(1.2)))
-        elif ref in ("J7", "J8"):                          # VSYNK / HSYNK : ecartes de part et d autre
+        if ref in ("J7", "J8"):                          # VSYNK / HSYNK : ecartes de part et d autre
             v.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); v.SetTextAngleDegrees(0)
             left = ref == "J7"
             v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_RIGHT)
-            v.SetPosition(pcbnew.VECTOR2I(mm(O[0] + (0.3 if left else 8.4)), p.y - mm(1.5)))
+            v.SetPosition(pcbnew.VECTOR2I(mm(O[0] + (0.3 if left else 9.2)), p.y - mm(1.5)))
+    texts = [d for d in board.GetDrawings() if isinstance(d, pcbnew.PCB_TEXT)]
+    for fp in board.GetFootprints():
+        texts += [fp.Reference(), fp.Value()] + [g for g in fp.GraphicalItems() if isinstance(g, pcbnew.FP_TEXT)]
+    for t in texts:                                        # la police n'existe qu'en Bold
+        if t.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS): t.SetBold(True)
     for d in board.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.F_SilkS and d.GetText().startswith("SG-"):
             d.SetTextAngleDegrees(0); d.SetPosition(V(5.2, 1.6))
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.B_SilkS and d.GetText().startswith("MD2"):
             d.SetTextAngleDegrees(0); d.SetPosition(V(5.5, 44.6))     # bande libre en bas a gauche
 
-POLICE = "DFMaruGothic Pro-5 W9"   # police TrueType du serigraphie (a installer sur le poste)
+POLICE = "Maru PCB Carte"           # police TrueType du serigraphie (a installer sur le poste)
 
 def police(pcbf, face=POLICE):
     """Sérigraphie : police TrueType, et les chiffres 1 et 0 écrits I et O."""
@@ -694,8 +696,9 @@ def police(pcbf, face=POLICE):
         out.append(s[pos:m.start(3)])
         out.append(m.group(3).replace("1", "I").replace("0", "O"))
         out.append(s[m.end(3):f])
-        if not s[f:f + 7] == " (face ": out.append(' (face "%s")' % face)
-        pos = f
+        out.append(' (face "%s")' % face)
+        m2 = re.match(r' \(face "[^"]*"\)', s[f:])                     # remplace une police deja posee
+        pos = f + (m2.end() if m2 else 0)
     out.append(s[pos:]); open(pcbf, "w").write("".join(out))
     board = pcbnew.LoadBoard(pcbf); pcbnew.SaveBoard(pcbf, board)   # ecrit le render_cache
     regles_projet(pcbf)
