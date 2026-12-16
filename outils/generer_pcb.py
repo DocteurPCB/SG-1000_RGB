@@ -671,11 +671,20 @@ def serigraphie(board):
     """Positions des textes, calées pour la police TrueType (plus large que la police KiCad)."""
     for fp in board.GetFootprints():
         ref = fp.GetReference(); v = fp.Value(); p = fp.GetPosition()
-        if ref in ("J7", "J8"):                          # VSYNK / HSYNK : ecartes de part et d autre
-            v.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); v.SetTextAngleDegrees(0)
-            left = ref == "J7"
-            v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_RIGHT)
-            v.SetPosition(pcbnew.VECTOR2I(mm(O[0] + (0.3 if left else 9.2)), p.y - mm(1.5)))
+        if ref in ("J7", "J8"):
+            # "VSYNK" / "HSYNK" sur le schema d'origine, mais ce sont les niveaux de commutation
+            # Peritel : +12 V (broche 8) et ~1 V sur 75 ohms (broche 16, blanking RVB). La valeur
+            # garde le nom d'origine (couche Fab) ; la serigraphie porte le nom reel.
+            v.SetLayer(pcbnew.F_Fab); v.SetVisible(True); v.SetBold(True)
+            label = {"J7": "+12V", "J8": "BLK"}[ref]
+            t = [g for g in fp.GraphicalItems() if isinstance(g, pcbnew.FP_TEXT)
+                 and g.GetText() in (label, label.replace("1", "I"))]
+            if t: t = t[0]
+            else:
+                t = pcbnew.FP_TEXT(fp); t.SetType(pcbnew.FP_TEXT.TEXT_is_DIVERS); t.SetText(label); fp.Add(t)
+            t.SetLayer(pcbnew.F_SilkS); t.SetTextThickness(mm(0.15))
+            t.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); t.SetTextAngleDegrees(0)
+            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetPosition(pcbnew.VECTOR2I(p.x, p.y - mm(1.5)))
     texts = [d for d in board.GetDrawings() if isinstance(d, pcbnew.PCB_TEXT)]
     for fp in board.GetFootprints():
         texts += [fp.Reference(), fp.Value()] + [g for g in fp.GraphicalItems() if isinstance(g, pcbnew.FP_TEXT)]

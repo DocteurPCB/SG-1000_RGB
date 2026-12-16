@@ -58,7 +58,12 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
   (sorties du TMS9928), près de leurs composants. Les broches 1 (commutateur de canal) et 3
   (vidéo RF) de RF1 ne servent pas. La masse passe par les 4 languettes, pas de pastille GND.
   L'audio est câblée vers le mini-DIN (broches 6, 8 et 9), le +5 V vers la broche 2.
-  La broche 4 (CVBS) n'est pas câblée. VSYNK et HSYNK restent en pastilles de test.
+  La broche 4 (CVBS) n'est pas câblée.
+- **J7 / J8** (« VSYNK » / « HSYNK » sur le schéma d'origine) ne sont pas des synchros : ce
+  sont les niveaux de commutation Péritel, +12 V (broche 8, commutation lente) et environ 1 V
+  sur 75 Ω via R42/R43 (broche 16, blanking RVB). Avec le mini-DIN MD2 ils ne servent pas
+  (le câble les fabrique à partir du +5 V de la broche 2) : simples pastilles de test,
+  sérigraphiées « +I2V » et « BLK » (la valeur garde le nom d'origine, sur la couche Fab).
 - **Sérigraphie** en police TrueType **Maru PCB Carte Bold**, les chiffres 1 et 0 écrits
   I et O (« SG-IOOO RGB »). Le rendu de chaque texte est enregistré dans le fichier PCB
   (`render_cache`), donc la carte s'affiche et se fabrique même sans la police installée ;
