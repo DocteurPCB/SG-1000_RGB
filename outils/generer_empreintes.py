@@ -36,6 +36,12 @@ s += txt("reference", "REF**", 0, -2.8, "F.SilkS", True) + txt("value", "GND", 0
 s += '  (pad "1" thru_hole oval (at 0 0) (size 3.84 1.8) (drill oval 3.04 1) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % U()
 s += rect(-2.2, -1.15, 2.2, 1.15, "F.CrtYd", 0.05)
 save("Languette_GND_Oblong_1.0x3.04", s)
+# --- pastille CMS pour fil soude a la main (alignee au ras du bord de carte, cote y+)
+s = head("Pastille_Fil_1.5x2.5", "Pastille CMS 1.5 x 2.5 mm pour fil soude a la main, pas de 2.5 mm", "smd")
+s += txt("reference", "REF**", 0, -2.2, "F.SilkS", True) + txt("value", "FIL", 0, 2.2, "F.Fab")
+s += '  (pad "1" smd rect (at 0 0) (size 1.5 2.5) (layers "F.Cu" "F.Mask") (tstamp %s))\n' % U()
+s += rect(-0.95, -1.45, 0.95, 1.45, "F.CrtYd", 0.05)
+save("Pastille_Fil_1.5x2.5", s)
 # --- trou de fixation (vis) metallise 4.8 mm, couronne de masse 8 mm sur les deux faces
 s = head("Trou_Vis_4.8mm_GND", "Trou de fixation metallise 4.8 mm (vis traversant la carte mere SG-1000), couronne 8 mm reliee a la masse, place libre 9 mm pour la tete")
 s += txt("reference", "REF**", 0, -5.2, "F.SilkS", True) + txt("value", "Vis", 0, 5.2, "F.Fab", True)

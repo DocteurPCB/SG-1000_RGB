@@ -31,7 +31,7 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
 
 > **Routage terminé** : DRC KiCad sans erreur électrique (0 liaison manquante, 0 défaut
 > d'isolement, 0 défaut cuivre/bord). Restent des avertissements de sérigraphie
-> (textes de 0,7 mm, chevauchements) et 8 pastilles de masse à une seule branche thermique.
+> (textes de 0,7 mm, chevauchements) et quelques pastilles de masse à une seule branche thermique.
 
 - Carte **33,11 × 45,66 mm**, 2 couches, composants **sur les deux faces** : la zone RF1
   relevée (33,11 × 44,66 mm), rallongée de 1 mm en bas pour que la pastille de l'encoche
@@ -48,9 +48,11 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
   Le brochage vient du schéma du projet 9DIN2VGA ; le pastillage de l'empreinte MD-90S du
   projet jaguar-av-to-genesis-2-av (MIT). **À vérifier avec la fiche technique du connecteur
   acheté avant fabrication.**
-- Pastilles à câbler (bord bas) : R-Y, B-Y, Y, 9V, GND ×2, +5V, CVBS, AUDIO
-  (+5 V, vidéo composite et son viennent de la carte mère par fils). VSYNK et HSYNK restent
-  en pastilles de test.
+- **6 pastilles à souder (fils), alignées sur le bord bas**, à droite de l'encoche GND2,
+  pas de 2,5 mm, 1,5 × 2,5 mm, nom en sérigraphie : **R-Y, B-Y, Y** (les 3 sorties du TMS),
+  **9V**, **+5V**, **AUDIO**. La masse passe par les 4 languettes, pas de pastille GND.
+  L'audio est câblée vers le mini-DIN (broches 6, 8 et 9), le +5 V vers la broche 2.
+  La broche 4 (CVBS) n'est pas câblée. VSYNK et HSYNK restent en pastilles de test.
 - Face dessus : mini-DIN, alimentation TL497 (SOIC-14, 2 selfs Bourns SRN4018 220 µH,
   2 chimiques 220 µF/16 V 6,3 × 5,4 mm), ajustables Bourns 3314J, séparateur de synchro.
   Face dessous : canaux R, G, B (0603, SOT-23, SOD-323) — rien de plus haut que ~1,1 mm.
@@ -61,8 +63,8 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
   cuivre–bord 0,25 mm (dans les capacités standard JLCPCB / PCBWay en 2 couches),
   plans de masse sur les deux faces avec vias de couture. Repères sur les couches Fab
   (plan de montage).
-- C10 (220 µF, sur le +12 V comme J7) est placé en bas à gauche pour libérer le côté droit,
-  où passent les liaisons mini-DIN → pastilles.
+- Les deux 220 µF (C10, C11, sur le +12 V comme J7) sont en bas à gauche, pour libérer le
+  côté droit où passent les liaisons mini-DIN → pastilles.
 - Empreintes du projet : `SG1000_RGB.pretty` (générées par `outils/generer_empreintes.py`).
 
 Régénérer (KiCad 7, Java 21, Freerouting 2.1) :

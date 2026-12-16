@@ -439,6 +439,70 @@ def negotiate(board, net, A, B, attempt=0, seeds=None):
     return True
 
 
+def link_pairs(board, codes):
+    """Liaisons manquantes (rapport DRC) des nets donnes, sous forme d'elements KiCad."""
+    names = {ni.GetNetname() for c, ni in board.GetNetsByNetcode().items() if c in codes}
+    out = []
+    for (xa, ya, da, net, la), (xb, yb, db, _, lb) in unconnected_pairs(board):
+        if net in names and "Zone" not in da and "Zone" not in db:
+            A, B = find_item(board, xa, ya, net, la), find_item(board, xb, yb, net, lb)
+            if A is not None and B is not None: out.append((net, A, B))
+    return out
+
+
+def negotiate_local(board, net, A, B, attempt=0):
+    """Arrachage local : seuls les segments des autres nets traverses par le chemin souple sont
+    supprimes ; on pose la liaison, puis on recoud les nets coupes liaison par liaison."""
+    ni = board.FindNet(net); code = ni.GetNetCode()
+    gnd = board.FindNet("GND").GetNetCode()
+    g = Grid(board)
+    hard, _ = g.free_maps(code)
+    soft, svia = g.free_maps(code, soft=True)
+    pen = {L: np.where(hard[L], 0.0, (40.0, 15.0, 80.0)[attempt % 3]) for L in LAYERS}
+    sa, sb = item_seeds(g, A, soft, svia), item_seeds(g, B, soft, svia)
+    path = astar(g, code, sa, sb, soft, svia, pen)
+    if not path: return board, False
+    r = mm(CLR + TW + 0.2)
+    pts = [(l, pcbnew.VECTOR2I(mm(g.xy(i, j)[0]), mm(g.xy(i, j)[1]))) for l, i, j in path]
+    vias_at = {k for k in range(1, len(path)) if path[k][0] != path[k - 1][0]}
+    cut = []
+    for t in board.GetTracks():
+        c = t.GetNetCode()
+        if c in (code,) or c < 0: continue
+        if c == gnd and t.Type() != pcbnew.PCB_TRACE_T: continue
+        for k, (l, pt) in enumerate(pts):
+            if (t.IsOnLayer(LAYERS[l]) or k in vias_at) and t.HitTest(pt, r + (mm(VIA / 2) if k in vias_at else 0)):
+                cut.append(t); break
+    codes = {t.GetNetCode() for t in cut}
+    snap = snapshot(board, codes | {code})
+    for t in cut: board.Delete(t)
+    board = reload(board)
+    g = Grid(board); ni = board.FindNet(net); code = ni.GetNetCode()
+    tr, via = g.free_maps(code)
+    p2 = astar(g, code, sa, sb, tr, via)
+    ok = bool(p2)
+    if ok:
+        lay_path(board, g, p2, ni); board = reload(board)
+        for _ in range(12):                                   # recoudre les nets coupes
+            board.BuildConnectivity()
+            todo = [x for x in link_pairs(board, codes) if x[0] != "GND"]
+            if not todo: break
+            nn, a, b = todo[0]
+            g = Grid(board); n2 = board.FindNet(nn); c2 = n2.GetNetCode()
+            tr, via = g.free_maps(c2)
+            p3 = astar(g, c2, item_seeds(g, a, tr, via), item_seeds(g, b, tr, via), tr, via)
+            if not p3: ok = False; break
+            lay_path(board, g, p3, n2); board = reload(board)
+        else:
+            ok = False
+    if not ok:
+        board = reload(board)
+        restore(board, codes | {board.FindNet(net).GetNetCode()}, snap)
+        return reload(board), False
+    print("  arrachage local :", net, "(segments coupes : %d)" % len(cut))
+    return board, True
+
+
 def repair_gnd(board, passes=80):
     """Composantes de masse isolees (avec pastilles) reliees a la composante principale :
     depuis tout leur cuivre (pastilles, morceaux de plan) vers les plans principaux."""
@@ -524,6 +588,11 @@ def repair(board, nets_filter=lambda n: n != "GND", passes=40):
                 tries[net] = tries.get(net, 0) + 1
                 if negotiate(board, net, A, B, tries[net]):
                     done += 1; progress = True
+                reload_needed = True; break
+            if not path and net != "GND" and tries.get((net, "loc"), 0) < 6:
+                tries[(net, "loc")] = tries.get((net, "loc"), 0) + 1
+                board, okl = negotiate_local(board, net, A, B, tries[(net, "loc")])
+                if okl: done += 1; progress = True
                 reload_needed = True; break
             if not path:
                 print("  echec :", net, "(%s -> %s)" % (da, db)); continue

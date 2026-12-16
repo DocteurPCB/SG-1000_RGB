@@ -329,16 +329,16 @@ W("J13.SH", (1350, 785))
 for n, (kind, name) in {1: ("L", "B"), 2: ("P", "+5V"), 3: ("L", "G"), 4: ("P", "CVBS"), 5: ("L", "SYNK"),
                         6: ("L", "AUDIO"), 7: ("L", "R"), 8: ("L", "AUDIO"), 9: ("P", "AUDIO")}.items():
     yy = PINS["MDIN"][str(n)][1] + 700
+    if n == 4: ncs.append(P("J13.4")); continue          # CVBS non utilise
     W("J13.%d" % n, (1270, yy))
     if kind == "L": labels.append((name, 1270, yy, 180, "input" if name != "AUDIO" else "passive"))
-    else: C({2: "J14", 4: "J15", 9: "J16"}[n], "PAD", 1260, yy, 180, name, side="L")
+    else: C({2: "J14", 9: "J16"}[n], "PAD", 1260, yy, 180, name, side="L")
 W((1290, 720), (1290, 730))                              # audio mono -> G et D
 
 # 9V / GND (bas gauche)
 C("J10", "PAD", 60, 1045, 180, "9V", side="L")
-C("J11", "PAD", 60, 1075, 180, "GND", side="L")
 W("J10.1", (390, 1045)); labels.append(("9V", 390, 1045, 0, "output"))
-W("J11.1", (390, 1075)); labels.append(("GND", 390, 1075, 0, "output"))
+W((110, 1075), (390, 1075)); labels.append(("GND", 390, 1075, 0, "output")); G(110, 1075)
 C("#FLG01", "FLAG", 110, 1075, 0, "PWR_FLAG", False, False)
 
 # ======================= alimentation TL497 ===============================
@@ -359,7 +359,6 @@ C("R46", "R", 1130, 440, 0, "1.2K")
 C("R47", "R", 1340, 410, 90, "11K", lab="below")
 C("C9", "C", 1210, 440, 0, "270P")
 C("C8", "C", 1050, 300, 0, "47P", lab="left")
-C("J12", "PAD", 1565, 470, 0, "GND", side="R")
 G(1520, 470)
 labels.append(("9V", 1005, 100, 180, "input"))
 
@@ -378,7 +377,7 @@ W("D8.1", (1450, 100), (1485, 100), (1520, 100)); W("D9.1", (1450, 130))
 W((1450, 100), (1450, 130), (1450, 410), "R47.2")
 W((1485, 100), "C10.1"); W("C10.2", (1485, 470))
 W((1520, 100), "C11.1"); W("C11.2", (1520, 470))
-W((1130, 470), (1555, 470)); W((1555, 470), "J12.1")
+W((1130, 470), (1520, 470))
 for p, xx in (("IC1.2", 1170), ("IC1.4", 1250), ("IC1.5", 1290)):
     W(p, (xx, 470))
 W("C9.2", (1210, 470)); W("IC1.3", "C9.1")
@@ -409,8 +408,8 @@ NOTES = ("Notes de transcription :\n"
   "- C7 note \"047/16V\" = 0.47uF/16V (ceramique 0603 en CMS).   R50 = 2.7K.\n"
   "- Version CMS : SOT-23 (B=1, E=2, C=3), SOD-323, 0603, TL497 en SOIC-14.\n"
   "- J13 : mini-DIN 9 brochage Mega Drive 2 (1 B, 2 +5V, 3 G, 4 CVBS, 5 CSYNC,\n"
-  "  6 audio mono, 7 R, 8/9 audio G/D, blindage = masse). +5V, CVBS et audio\n"
-  "  arrivent par fils (pastilles J14/J15/J16) depuis la carte mere.")
+  "  6 audio mono, 7 R, 8/9 audio G/D, blindage = masse, 4 CVBS non cable).\n"
+  "  +5V et audio arrivent par fils (pastilles J14/J16) ; masse par les languettes.")
 
 # ---------------------------------------------------------------- post-traitement fils
 def on_interior(p, w):
@@ -473,7 +472,8 @@ def footprint(c):
     if s in ("NPN", "PNP"): return "Package_TO_SOT_SMD:SOT-23"
     if s == "L": return "Inductor_SMD:L_Bourns-SRN4018"
     if s == "TL497": return "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-    if s == "PAD": return "TestPoint:TestPoint_Pad_1.5x1.5mm"
+    if s == "PAD": return ("SG1000_RGB:Pastille_Fil_1.5x2.5" if r in ("J1", "J2", "J3", "J10", "J14", "J16")
+                           else "TestPoint:TestPoint_Pad_1.5x1.5mm")
     if s == "MDIN": return "SG1000_RGB:MiniDIN-9_CUI_MD-90S"
     return ""
 
