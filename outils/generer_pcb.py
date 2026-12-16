@@ -69,7 +69,8 @@ SLOTS = {"GND1": (13.641, 1.673, 0), "GND2": (13.541, 44.038, 0),      # encoche
          "GND3": (1.544, 22.855, 90), "GND4": (31.866, 23.014, 90)}
 HOLE = (7.33, 17.315)                                                  # trou 4.8 mm de la carte mere
 HOLE_KEEPOUT = 9.0     # place libre pour la tete de vis + rondelle : aucun composant dans ce diametre
-MDIN = (25.0, 6.15)                                                    # face avant au ras du bord arriere
+MDIN = (6.65, 3.95)    # dans l'axe de la cinch d'origine (traits de serigraphie de RF1 a 2,63 et 10,67 mm),
+                       # face avant 2,2 mm au-dela du bord arriere comme la cinch
 # pastilles a fil au bord bas (abscisse du centre) : AUDIO et +5V a l'aplomb des broches 4 et 2 du
 # connecteur RF1 d'origine (1,64 mm sous le bord), 9V entre les deux (vers IC1, juste au-dessus),
 # R-Y/B-Y/Y a droite, pres de leurs composants
@@ -79,7 +80,7 @@ REG = {"IC1", "L1", "L2", "C10", "C11", "TR17", "D8", "D9", "R44", "R45", "R46",
 SYNC = {"TR15", "TR16", "R37", "R38", "R39", "R40", "R41", "R42", "R43", "C7"}
 TOP_FREE = {"VR1", "VR2", "VR3", "J7", "J8"} | REG | SYNC
 # face superieure : positions de depart (centre, angle) ; la relaxation ne fait qu'ajuster
-TOP_INIT = {"VR1": (3.3, 5.5, 0), "VR2": (8.8, 6.6, 0), "VR3": (14.6, 7.6, 0),
+TOP_INIT = {"VR1": (29.8, 5.5, 0), "VR2": (24.3, 6.6, 0), "VR3": (18.5, 7.6, 0),
             # separateur de synchro (colonne gauche, sous le trou de vis)
             "R37": (4.0, 24.0, 90), "C7": (6.0, 24.0, 90), "R38": (8.0, 24.0, 90), "TR15": (12.0, 24.0, 0),
             "R39": (15.4, 24.0, 90), "TR16": (3.0, 28.6, 0), "R40": (6.6, 28.6, 90), "R41": (8.6, 28.6, 90),
@@ -135,7 +136,7 @@ def place(netf, schf, pcbf, dsnf):
         if ref == "J13":
             fp.SetOrientationDegrees(180); fp.SetPosition(V(*MDIN))
             items.append([ref, fp, 14.5, 12.8, MDIN[0], MDIN[1], True, sym, "F"])
-            items.append([ref + "_pins", None, 9.8, 8.3, MDIN[0], 7.85, True, sym, "B"])
+            items.append([ref + "_pins", None, 9.8, 8.3, MDIN[0], MDIN[1] + 1.7, True, sym, "B"])
             continue
         vertical_native = sym in ("R", "RV", "C", "CP", "L", "POT")
         vertical = (r in (0, 180)) == vertical_native
@@ -275,7 +276,7 @@ def place(netf, schf, pcbf, dsnf):
     for a, b in zip(pts, pts[1:] + pts[:1]):
         s_ = pcbnew.PCB_SHAPE(board); s_.SetShape(pcbnew.SHAPE_T_SEGMENT)
         s_.SetStart(V(*a)); s_.SetEnd(V(*b)); s_.SetLayer(pcbnew.Edge_Cuts); s_.SetWidth(mm(0.1)); board.Add(s_)
-    for txt, x, y, size, lay, ang in (("SG-1000 RGB", 5.2, 1.6, 0.9, pcbnew.F_SilkS, 0),
+    for txt, x, y, size, lay, ang in (("SG-1000 RGB", 24.5, 1.6, 0.9, pcbnew.F_SilkS, 0),
                                       ("MD2 mini-DIN", 5.5, 44.6, 0.8, pcbnew.B_SilkS, 0)):
         t = pcbnew.PCB_TEXT(board); t.SetText(txt); t.SetLayer(lay); t.SetPosition(V(x, y))
         t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(0.15))
@@ -692,7 +693,7 @@ def serigraphie(board):
         if t.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS): t.SetBold(True)
     for d in board.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.F_SilkS and d.GetText().startswith("SG-"):
-            d.SetTextAngleDegrees(0); d.SetPosition(V(5.2, 1.6))
+            d.SetTextAngleDegrees(0); d.SetPosition(V(24.5, 1.6))
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.B_SilkS and d.GetText().startswith("MD2"):
             d.SetTextAngleDegrees(0); d.SetPosition(V(5.5, 44.6))     # bande libre en bas a gauche
 

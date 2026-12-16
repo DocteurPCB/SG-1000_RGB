@@ -46,7 +46,11 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
 - **Trou Ø 4,8 mm** en face de celui de la carte mère, entouré d'une **zone interdite Ø 9 mm
   sur les deux faces** (ni composant, ni piste, ni via, ni cuivre) pour la vis / colonnette
   du boîtier. Cercle sérigraphié des deux côtés.
-- **Mini-DIN 9 femelle coudé** (CUI MD-90S ou équivalent) au bord arrière (haut de la carte),
+- **Mini-DIN 9 femelle coudé** (CUI MD-90S ou équivalent) en haut à gauche, **dans l'axe de la
+  cinch antenne d'origine** (traits de sérigraphie de RF1 à 2,63 et 10,67 mm du bord gauche :
+  axe à 6,65 mm), face avant 2,2 mm au-delà du bord arrière comme la cinch. Le trou du
+  boîtier sera peut-être à agrandir (~10 mm). La pastille de masse GND1 est en partie sous le
+  corps du DIN : **souder son fil avant de monter le DIN**.
   **brochage Mega Drive 2** : 1 B, 2 +5V, 3 G, 4 CVBS, 5 CSYNC, 6 audio mono, 7 R,
   8 audio G, 9 audio D, blindage = masse. L'audio mono est envoyée sur 6, 8 et 9.
   Le brochage vient du schéma du projet 9DIN2VGA ; le pastillage de l'empreinte MD-90S du
@@ -78,8 +82,8 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
   cuivre–bord 0,25 mm (dans les capacités standard JLCPCB / PCBWay en 2 couches),
   plans de masse sur les deux faces avec vias de couture. Repères sur les couches Fab
   (plan de montage).
-- Les deux 220 µF (C10, C11, sur le +12 V comme J7) sont en bas à gauche, pour libérer le
-  côté droit où passent les liaisons vers le mini-DIN et les pastilles.
+- Les deux 220 µF (C10, C11, sur le +12 V comme J7) sont en bas à gauche ; les trois
+  ajustables (VR1–VR3) en haut à droite, à côté du mini-DIN.
 - Empreintes du projet : `SG1000_RGB.pretty` (générées par `outils/generer_empreintes.py`).
 
 Régénérer (KiCad 7, Java 21, Freerouting 1.9 sous Xvfb) :
