@@ -70,7 +70,11 @@ SLOTS = {"GND1": (13.641, 1.673, 0), "GND2": (13.541, 44.038, 0),      # encoche
 HOLE = (7.33, 17.315)                                                  # trou 4.8 mm de la carte mere
 HOLE_KEEPOUT = 9.0     # place libre pour la tete de vis + rondelle : aucun composant dans ce diametre
 MDIN = (25.0, 6.15)                                                    # face avant au ras du bord arriere
-EDGE_PADS = ["J1", "J2", "J3", "J10", "J14", "J16"]     # pastilles a fil, alignees au bord bas (a droite de GND2)
+# pastilles a fil au bord bas (abscisse du centre) : R-Y/B-Y/Y au-dessus des points R-Y/B-Y de la carte
+# mere (coin bas-gauche), AUDIO et +5V a l'aplomb des broches 4 et 2 du connecteur RF1 d'origine
+# (1,64 mm sous le bord), 9V dans le coin (il ne vient pas de RF1)
+EDGE_X = {"J1": 2.0, "J2": 4.5, "J3": 7.0, "J16": 16.68, "J14": 21.68, "J10": 30.0}
+EDGE_PADS = list(EDGE_X)
 REG = {"IC1", "L1", "L2", "C10", "C11", "TR17", "D8", "D9", "R44", "R45", "R46", "R47", "R48", "C8", "C9"}
 SYNC = {"TR15", "TR16", "R37", "R38", "R39", "R40", "R41", "R42", "R43", "C7"}
 TOP_FREE = {"VR1", "VR2", "VR3", "J7", "J8"} | REG | SYNC
@@ -84,7 +88,7 @@ TOP_INIT = {"VR1": (3.3, 5.5, 0), "VR2": (8.8, 6.6, 0), "VR3": (14.6, 7.6, 0),
             "L1": (19.8, 15.8, 0), "L2": (25.4, 15.8, 0), "R44": (30.8, 14.2, 0), "R45": (30.8, 16.2, 0),
             "R48": (30.8, 18.2, 0), "D8": (20.0, 20.0, 0), "D9": (24.0, 20.0, 0), "TR17": (28.3, 21.3, 0),
             "IC1": (21.6, 28.6, 90), "R46": (28.2, 25.8, 0), "R47": (28.2, 27.8, 0), "C9": (28.2, 29.8, 0),
-            "C8": (28.2, 31.8, 0), "C11": (3.7, 39.4, 90), "C10": (11.0, 37.9, 90)}
+            "C8": (28.2, 31.8, 0), "C11": (28.0, 37.6, 90), "C10": (11.0, 37.6, 90)}
 
 def V(x, y): return pcbnew.VECTOR2I(mm(O[0] + x), mm(O[1] + y))
 
@@ -137,8 +141,7 @@ def place(netf, schf, pcbf, dsnf):
         vertical = (r in (0, 180)) == vertical_native
         if sym in ("R", "C", "CP", "D", "DZ") and vertical: fp.SetOrientationDegrees(90)
         if ref in EDGE_PADS:
-            k = EDGE_PADS.index(ref)
-            x = 17.6 + k * 2.5
+            x = EDGE_X[ref]
             fp.SetPosition(V(x, BH - 1.55))                 # pastille 1.5 x 2.5 : 0.3 mm du bord
             items.append([ref, fp, 1.6, 2.6, x, BH - 1.55, True, sym, "F"]); continue
         if ref in TOP_INIT:
