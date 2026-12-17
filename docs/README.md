@@ -25,4 +25,12 @@ Brochage (vue côté soudure de la fiche femelle) : 1 B, 2 +5 V, 3 G, 4 CVBS (no
 Référence : https://consolesunleashed.com (image non reproduite ici pour des raisons de droits ; attention, les étiquettes audio G/D y sont inversées sur la vue de dessous).
 Embase : CUI MD-90S ou Kycon KMDGX-9S-BS.
 
-Les documents tiers (Texas Instruments, Enri, consolesunleashed) restent la propriété de leurs auteurs.
+## photos_carte_rgb_origine/
+Carte RGB d'origine (« SUB P.C.B. ») montée sur la carte mère, à la place du modulateur RF.
+- `carte_rgb_vue_ensemble.jpg`, `carte_rgb_vue_rapprochee.jpg` : photos du projet (exemplaire version France).
+- `net_carte_rgb_face_composants.jpg`, `net_cn7_cn8_vr1_vr2.jpg`, `net_carte_mere_complete.jpg` : photos trouvées sur internet (source non identifiée), autre exemplaire.
+
+Constats : C1, C3 et C5 non montés sur les deux exemplaires ; pas de C15 sérigraphié. D'où le marquage DNP dans le schéma.
+Un exemplaire a les deux selfs axiales L1/L2, l'autre une seule self grise.
+
+Les documents tiers (Texas Instruments, Enri, consolesunleashed, photos trouvées sur internet) restent la propriété de leurs auteurs.
