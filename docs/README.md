@@ -10,6 +10,7 @@ Documents de référence du projet SG-1000 → RGB.
 ## fiches_techniques/
 - `TI_TMS9918A_TMS9928A_TMS9929A_VDP_data_manual.pdf` : manuel Texas Instruments des VDP (scan, 104 pages). Le TMS9928A sort Y / R-Y / B-Y au lieu du composite du TMS9918A.
   Source : https://www.cs.columbia.edu/~sedwards/papers/TMS9918.pdf
+- `CUI_MD-90S_mini_DIN.pdf` : fiche technique CUI du mini-DIN 9 MD-90S (deux brochages : avant et après 03/2022). Source : LCSC C7301302.
 - `TI_VDP_programmers_guide.pdf` : guide du programmeur des VDP TI.
   Source : http://map.grauw.nl/
 
