@@ -4,6 +4,7 @@ Documents de référence du projet SG-1000 → RGB.
 
 ## schemas/
 - `sub_pcb_circuit_for_rgb_original.png` : schéma d'origine dessiné à la main, « SUB P.C.B. CIRCUIT for RGB ». C'est la source de `sg1000_rgb.kicad_sch` (seule différence : R50 = 2,7 kΩ).
+- `sg1000_rgb_schema_kicad.pdf` : le schéma KiCad refait (`sg1000_rgb.kicad_sch`) exporté en PDF (A3, vectoriel).
 - Schémas SG-1000 d'Enri : http://www43.tok2.com/home/cmpslv/ (rubrique Sega). Le site ne répondait pas au moment de la constitution de ce dossier, ils ne sont donc pas copiés ici.
 
 ## fiches_techniques/
