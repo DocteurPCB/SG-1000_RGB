@@ -16,6 +16,7 @@ Documents de référence du projet SG-1000 → RGB.
 ## carte_mere/
 - `SG1000_avec_straps_gerber_v3.zip` : Gerber de la carte mère SG-1000 redessinée (DocteurPCB 2026, simple face). Ce sont les cotes utilisées pour l'emplacement RF1.
 - `apercu_carte_mere.png`, `zone_rf1.png` : rendus du Gerber, la carte entière et un zoom sur RF1.
+- `scan_sg1000_cote_composants.jpg` : scan de la carte mère SG-1000 d'origine, côté composants. Mesures RF1 : cadre 33,1 × 44,9 mm, traits de la cinch à 2,65 et 10,79 mm du bord gauche, trou de vis Ø 4,8 vers (7,5 ; 17,1) : concordent avec le Gerber à ~0,2 mm. Sur la carte mère SC-3000 (voir photos), pas de trou de vis et cinch ~1,6 mm plus à droite.
 - `../gabarit_rf1.png` : gabarit de la carte RGB superposé à la zone RF1.
 
 Brochage du connecteur RF1 d'origine : 1 commutateur de canal (non utilisé), 2 +5 V, 3 vidéo RF (non utilisée), 4 audio.
