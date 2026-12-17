@@ -73,11 +73,12 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
   (`render_cache`), donc la carte s'affiche et se fabrique même sans la police installée ;
   pour modifier les textes dans KiCad, installer la police sur le poste.
 - Face dessus : mini-DIN, alimentation TL497 (SOIC-14, 2 selfs Bourns SRN4018 220 µH,
-  2 chimiques 220 µF/16 V 6,3 × 5,4 mm), ajustables Bourns 3314J, séparateur de synchro.
+  2 chimiques 220 µF/16 V 6,3 × 7,7 mm, même empreinte que les 6,3 × 5,4 introuvables en 16 V), ajustables Bourns 3314J, séparateur de synchro.
   Face dessous : canaux R, G, B (0603, SOT-23, SOD-323) — rien de plus haut que ~1,1 mm.
-- Équivalences CMS : 2SC945 → BC847C, 2SA733 → BC857C, 2SA934 → PBSS5240T,
-  1SSA136 → 1N4148WS (BAT54WS pour D8/D9 du hacheur), RD6.2 → BZX384-C6V2,
-  TL497CN → TL497ACD, C7 0,47 µF en céramique 0603. Brochage SOT-23 : B=1, E=2, C=3.
+- Équivalences CMS : 2SC945 → MMBT3904, 2SA733 → MMBT3906, 2SA934 → SS8550,
+  1SSA136 → 1N4148WS, RD6.2 → BZT52C6V2S (pièces basic / preferred JLCPCB, voir `outils/lcsc.csv`),
+  TL497CN → TL497ACD (à souder soi-même : épuisé chez LCSC), C7 0,47 µF en céramique 0603.
+  VR2/VR3 : 500 Ω (3314J-1-501E), le 470 Ω n'existe pas en 3314J. Brochage SOT-23 : B=1, E=2, C=3.
 - Règles : pistes 0,15 mm (alimentation 0,3 mm), isolement 0,13 mm, vias 0,5/0,25 mm,
   cuivre–bord 0,25 mm (dans les capacités standard JLCPCB / PCBWay en 2 couches),
   plans de masse sur les deux faces avec vias de couture. Repères sur les couches Fab

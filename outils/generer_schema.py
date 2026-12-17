@@ -188,7 +188,7 @@ def channel(dy, m, rail_x0):
     C(m["Q1"], "NPN", 340, y(145), 0, "2SC945", False)
     C(m["D"], "D", 350, y(180), 90, "1SSA136", False)
     C(m["Re1"], "R", 350, y(225), 0, "330")
-    C(m["VRe"], "RV", 350, y(255), 0, "470")
+    C(m["VRe"], "RV", 350, y(255), 0, "500")   # 470 dans l'original ; 500 en 3314J (470 introuvable)
     C(m["Ce"], "C", 385, y(225), 0, "100P")
     C(m["Rc2"], "R", 475, y(50), 0, "1K")
     C(m["Q2"], "NPN", 465, y(120), 0, "2SC945", False)
@@ -396,9 +396,9 @@ texts[_m[3]:] = [(t, x + RS, y, sz, bo) for t, x, y, sz, bo in texts[_m[3]:]]
 ncs[_m[4]:] = [(x + RS, y) for x, y in ncs[_m[4]:]]
 
 # ======================= textes ===========================================
-for k, (a, b) in enumerate((("TR1,2,3,5,6,7,9,10,11,12,13", "BC847C  (2SC945)"), ("TR4,8,14,15,16", "BC857C  (2SA733)"),
-                             ("TR17", "PBSS5240T  (2SA934)"), ("D1,3,5,6", "1N4148WS  (1SSA136)"),
-                             ("D8,9", "BAT54WS  (1SSA136)"))):
+for k, (a, b) in enumerate((("TR1,2,3,5,6,7,9,10,11,12,13", "MMBT3904  (2SC945)"), ("TR4,8,14,15,16", "MMBT3906  (2SA733)"),
+                             ("TR17", "SS8550  (2SA934)"), ("D1,3,5,6", "1N4148WS  (1SSA136)"),
+                             ("D8,9", "1N4148WS  (1SSA136)"))):
     T(a, 1000, 830 + 22 * k, 1.8); T(b, 1320, 830 + 22 * k, 1.8)
 T("SUB P.C.B. CIRCUIT for RGB", 1000, 955, 3.5, True)
 NOTES = ("Notes de transcription :\n"
@@ -456,9 +456,9 @@ def pnum(c, num):
     return num
 
 # version CMS (0603, double face) : equivalents des composants d'origine
-SMD_VAL = {"2SC945": "BC847C", "2SA733": "BC857C", "2SA934": "PBSS5240T", "1SSA136": "1N4148WS",
-           "RD6.2": "BZX384-C6V2", "TL497CN": "TL497ACD", "0.47µ/16V": "0.47µ"}
-SMD_VAL_REF = {"D8": "BAT54WS", "D9": "BAT54WS"}   # diodes de roue libre du hacheur : Schottky
+SMD_VAL = {"2SC945": "MMBT3904", "2SA733": "MMBT3906", "2SA934": "SS8550", "1SSA136": "1N4148WS",
+           "RD6.2": "BZT52C6V2S", "TL497CN": "TL497ACD", "0.47µ/16V": "0.47µ"}
+SMD_VAL_REF = {}   # D8/D9 : 1N4148WS comme le 1SSA136 d'origine (pieces basic JLCPCB)
 
 def value(c):
     return SMD_VAL_REF.get(c["ref"], SMD_VAL.get(c["val"], c["val"]))

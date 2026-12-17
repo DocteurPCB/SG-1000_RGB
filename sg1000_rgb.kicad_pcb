@@ -319,7 +319,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)))
       (tstamp d8cafb31-d536-4a3e-acfc-41c4f48ed6a1)
     )
-    (fp_text value "PBSS5240T" (at 0 2.4) (layer "F.Fab") hide
+    (fp_text value "SS8550" (at 0 2.4) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp b47fcb7c-f370-478f-ab45-503f762abf6f)
     )
@@ -385,7 +385,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)))
       (tstamp 52ebcc39-1d6e-4250-975c-6fdf498e10ad)
     )
-    (fp_text value "470" (at 0 4.25) (layer "F.Fab") hide
+    (fp_text value "500" (at 0 4.25) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp ceacbd3b-be70-45d6-9173-8de44df9de6e)
     )
@@ -1697,7 +1697,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)))
       (tstamp ca776804-50ea-44a1-8e28-d2a8afeff1db)
     )
-    (fp_text value "BAT54WS" (at 0.1 1.9) (layer "F.Fab") hide
+    (fp_text value "1N4148WS" (at 0.1 1.9) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp c039d043-5896-4915-94bf-45920090c814)
     )
@@ -2450,7 +2450,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)))
       (tstamp 3fef94c9-6b23-4156-bf95-74b9eaf727ad)
     )
-    (fp_text value "470" (at 0 4.25) (layer "F.Fab") hide
+    (fp_text value "500" (at 0 4.25) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp ddd314b5-30ab-4737-b6fe-4897f110c7fc)
     )
@@ -2514,7 +2514,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)))
       (tstamp 78546f4c-ae71-44ee-856e-4a8beebca64a)
     )
-    (fp_text value "BC857C" (at 0 2.4) (layer "F.Fab") hide
+    (fp_text value "MMBT3906" (at 0 2.4) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp 3705fbbf-0c85-46d0-835e-98b36092253d)
     )
@@ -2580,7 +2580,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)))
       (tstamp bbb94c4e-cd37-4757-892a-26e8f3da13e5)
     )
-    (fp_text value "BAT54WS" (at 0.1 1.9) (layer "F.Fab") hide
+    (fp_text value "1N4148WS" (at 0.1 1.9) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp 4495edea-a8c9-4b41-b2c1-03f654d591e2)
     )
@@ -3272,7 +3272,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)))
       (tstamp 1f7b4cea-ea1a-4671-9a58-a6d37d893991)
     )
-    (fp_text value "BC857C" (at 0 2.4) (layer "F.Fab") hide
+    (fp_text value "MMBT3906" (at 0 2.4) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp f60f81b3-27b5-4660-9b81-bccc4e7ebf91)
     )
@@ -3623,7 +3623,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp ff531e0d-2bdd-428b-94fc-683fb90b39cb)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp ce8d4816-ec86-46b6-a5b4-822bc990a06f)
     )
@@ -3689,7 +3689,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp ca68a790-148a-4101-a6b1-ed0d22be7394)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 6d8d72d2-7ff7-4bb1-a94c-ee24b3364f98)
     )
@@ -3902,7 +3902,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp b869868e-4bf1-4999-8d7d-f7367f720c76)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 44837c80-b1b9-42c3-a98f-0ae03b470450)
     )
@@ -4017,7 +4017,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp b39e967e-cf5f-46fd-abe3-c4c9ea9ad165)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp fa64c89a-63c3-472f-be57-c2c9aaf8f143)
     )
@@ -4279,7 +4279,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp a108e45b-372a-42d9-a603-7286a77a9424)
     )
-    (fp_text value "BZX384-C6V2" (at 0.1 -1.9) (layer "B.Fab") hide
+    (fp_text value "BZT52C6V2S" (at 0.1 -1.9) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp d3aa6982-1908-466e-8be4-1f42859e7bca)
     )
@@ -4342,7 +4342,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp 7fb49974-b000-4549-a10c-355b9c96045d)
     )
-    (fp_text value "BC857C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3906" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 0ad7e863-0be3-4d23-922e-7ed90d34bf78)
     )
@@ -4457,7 +4457,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp c9707e21-e831-4b48-9326-0e61c7da9959)
     )
-    (fp_text value "BZX384-C6V2" (at 0.1 -1.9) (layer "B.Fab") hide
+    (fp_text value "BZT52C6V2S" (at 0.1 -1.9) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 0cc0eb68-9891-4f5f-a03f-c8b418e0a9f7)
     )
@@ -4961,7 +4961,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp 22c783a5-7a71-4af3-844d-c497652ace2a)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 5d193ae8-5cb2-472c-a805-ab4f12acbaf5)
     )
@@ -5027,7 +5027,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp 23911935-080a-4a14-8b10-ff8d4e4fc388)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp a0507f0b-353a-4fac-a8d9-6d1217318886)
     )
@@ -5093,7 +5093,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp 9d78a3e9-a3d8-4b0e-95ce-8177d5d43dc2)
     )
-    (fp_text value "BC857C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3906" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp cde0f455-147a-447c-9f83-540a93d2f862)
     )
@@ -5159,7 +5159,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp 824508a9-f226-4d88-b0df-a4124b9b0813)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 7df58184-6473-4eb0-83a3-bc627a2d28b0)
     )
@@ -5596,7 +5596,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp e9fd1713-4de4-4431-9761-3143e343ab27)
     )
-    (fp_text value "BC857C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3906" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 3df17d61-524d-4319-affc-428f01efa2d7)
     )
@@ -6362,7 +6362,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp 7af78496-dcba-4821-be93-71e3fdc82425)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 5aeb5ee5-9eba-47ac-92f4-3d2891929c3d)
     )
@@ -6526,7 +6526,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp 4fbe4142-bc1b-4992-ae62-5aa350714589)
     )
-    (fp_text value "BZX384-C6V2" (at 0.1 -1.9) (layer "B.Fab") hide
+    (fp_text value "BZT52C6V2S" (at 0.1 -1.9) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 801df300-2145-4415-b412-723ccb1e1e6a)
     )
@@ -6589,7 +6589,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp c2162ad9-99f8-42ae-88eb-b7039aa65e34)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp d9746979-65f6-4308-89a6-3af41d9065eb)
     )
@@ -6963,7 +6963,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp a5f34242-27d5-4680-a20b-72e2f8d8dbd8)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 62365000-7166-4a23-91aa-4c37747749e7)
     )
@@ -7225,7 +7225,7 @@
         (effects (font (size 0.5 0.5) (thickness 0.08)) (justify mirror))
       (tstamp 3ea1c30a-cff9-481a-9945-9f68e2b7f53f)
     )
-    (fp_text value "BC847C" (at 0 -2.4) (layer "B.Fab") hide
+    (fp_text value "MMBT3904" (at 0 -2.4) (layer "B.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
       (tstamp 05806d38-22ae-4bcf-858d-2d9822b192d7)
     )
