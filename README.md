@@ -53,9 +53,9 @@ Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2S
   corps du DIN : **souder son fil avant de monter le DIN**.
   **brochage Mega Drive 2** : 1 B, 2 +5V, 3 G, 4 CVBS, 5 CSYNC, 6 audio mono, 7 R,
   8 audio G, 9 audio D, blindage = masse. L'audio mono est envoyée sur 6, 8 et 9.
-  Le brochage vient du schéma du projet 9DIN2VGA ; le pastillage de l'empreinte MD-90S du
-  projet jaguar-av-to-genesis-2-av (MIT). **À vérifier avec la fiche technique du connecteur
-  acheté avant fabrication.**
+  Le brochage vient du schéma du projet 9DIN2VGA. L'empreinte MD-90S accepte **les deux
+  révisions CUI** (avant et après 03/2022, voir `docs/fiches_techniques/CUI_MD-90S_mini_DIN.pdf`) :
+  trous oblongs sur la rangée avant et la languette de masse, trous de 1,15 mm à l'arrière.
 - **6 pastilles à souder (fils), alignées sur le bord bas**, 1,5 × 2,5 mm, nom en
   sérigraphie. De gauche à droite : **AUDIO** à l'aplomb de la broche 4 de RF1, **9V** (vers
   IC1, juste au-dessus), **+5V** à l'aplomb de la broche 2 de RF1, puis **R-Y, B-Y, Y**
@@ -131,3 +131,16 @@ carte mère). Relevé sur le Gerber de la carte mère (`gabarit_rf1.kicad_pcb`,
   horizontal, gauche (1,54 ; 22,86) vertical, droite (31,87 ; 23,01) vertical.
 - Connecteur RF1 4 broches, pas de 2,5 mm, à 2,64 mm sous le bord bas (hors zone).
 - Bord de la carte mère à 2,72 mm au-dessus de la zone.
+
+## Fabrication JLCPCB
+
+`python3 outils/fabrication.py sg1000_rgb.kicad_pcb fabrication` génère dans `fabrication/` :
+
+- `gerber_sg1000_rgb.zip` : Gerber + perçages (2 couches, 1,6 mm) ;
+- `bom_complet.csv` / `cpl_complet.csv` : assemblage des deux faces ;
+- `bom_dessous.csv` / `cpl_dessous.csv` : assemblage d'une seule face (option Economic, moins cher),
+  le reste est listé dans `a_souder_soi_meme.csv`.
+
+Le TL497 (IC1) n'est jamais monté par JLCPCB : il est fourni et soudé à la main. C1, C3, C5 et C15
+ne sont pas montés. **Vérifier les rotations dans l'aperçu JLCPCB** avant de valider (les
+transistors SOT-23, IC1 et le DIN sont les plus susceptibles d'être tournés).

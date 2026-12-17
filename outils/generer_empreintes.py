@@ -38,8 +38,8 @@ for n in sorted(ANC):
     forme = "rect" if n == 1 else "oval"
     if n in (1, 2, 3, 6):    # rangee avant : trou oblong 1.1 x 1.45 (vertical)
         s += '  (pad "%d" thru_hole %s (at %g %g) (size 1.6 1.95) (drill oval 1.1 1.45) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % (n, forme, x, y, U())
-    else:                    # rangee arriere : trou rond 1.15
-        s += '  (pad "%d" thru_hole %s (at %g %g) (size 1.7 1.7) (drill 1.15) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % (n, "rect" if n == 1 else "circle", x, y, U())
+    else:                    # rangee arriere : trou rond 1.15, pastille 1.5 (couronne 0.175)
+        s += '  (pad "%d" thru_hole %s (at %g %g) (size 1.5 1.5) (drill 1.15) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % (n, "rect" if n == 1 else "circle", x, y, U())
 s += '  (pad "SH" thru_hole oval (at 0 1.375) (size 3.6 2.0) (drill oval 2.6 1.2) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % U()
 save("MiniDIN-9_CUI_MD-90S", s)
 # --- languette de masse dans les encoches oblongues de la carte mere

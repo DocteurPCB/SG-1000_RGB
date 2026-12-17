@@ -1,0 +1,30 @@
+Repere,Valeur,Empreinte,LCSC,Reference fabricant,Remarque
+C10,220µ/16V,CP_Elec_6.3x5.4,C2887273,RVT220UF16V67RV0015,seulement en variante dessous
+C11,220µ/16V,CP_Elec_6.3x5.4,C2887273,RVT220UF16V67RV0015,seulement en variante dessous
+C7,0.47µ,C_0603_1608Metric,C1623,CL10B474KA8NNNC,seulement en variante dessous
+C8,47P,C_0603_1608Metric,C1671,CL10C470JB8NNNC,seulement en variante dessous
+C9,270P,C_0603_1608Metric,C107046,CC0603JRNPO9BN271,seulement en variante dessous
+D8,1N4148WS,D_SOD-323,C2128,1N4148WS,seulement en variante dessous
+D9,1N4148WS,D_SOD-323,C2128,1N4148WS,seulement en variante dessous
+IC1,TL497ACD,SOIC-14_3.9x8.7mm_P1.27mm,C2071303,TL497ACDR,toujours a souder soi-meme
+J13,MiniDIN-9 (MD2),MiniDIN-9_CUI_MD-90S,C7301302,MD-90S,seulement en variante dessous
+L1,220µH,L_Bourns-SRN4018,C3223781,SRN4018-221M,seulement en variante dessous
+L2,220µH,L_Bourns-SRN4018,C3223781,SRN4018-221M,seulement en variante dessous
+R37,470,R_0603_1608Metric,C23179,0603WAF4700T5E,seulement en variante dessous
+R38,100K,R_0603_1608Metric,C25803,0603WAF1003T5E,seulement en variante dessous
+R39,3.3K,R_0603_1608Metric,C22978,0603WAF3301T5E,seulement en variante dessous
+R40,750,R_0603_1608Metric,C23241,0603WAF7500T5E,seulement en variante dessous
+R41,1K,R_0603_1608Metric,C21190,0603WAF1001T5E,seulement en variante dessous
+R42,470,R_0603_1608Metric,C23179,0603WAF4700T5E,seulement en variante dessous
+R43,100,R_0603_1608Metric,C22775,0603WAF1000T5E,seulement en variante dessous
+R44,2.2,R_0603_1608Metric,C22939,0603WAF220KT5E,seulement en variante dessous
+R45,2.2,R_0603_1608Metric,C22939,0603WAF220KT5E,seulement en variante dessous
+R46,1.2K,R_0603_1608Metric,C22765,0603WAF1201T5E,seulement en variante dessous
+R47,11K,R_0603_1608Metric,C25950,0603WAF1102T5E,seulement en variante dessous
+R48,33,R_0603_1608Metric,C23140,0603WAF330JT5E,seulement en variante dessous
+TR15,MMBT3906,SOT-23,C7420354,MMBT3906,seulement en variante dessous
+TR16,MMBT3906,SOT-23,C7420354,MMBT3906,seulement en variante dessous
+TR17,SS8550,SOT-23,C8542,SS8550 Y2,seulement en variante dessous
+VR1,10K,Potentiometer_Bourns_3314J_Vertical,C36376,3314J-1-103E,seulement en variante dessous
+VR2,500,Potentiometer_Bourns_3314J_Vertical,C123873,3314J-1-501E,seulement en variante dessous
+VR3,500,Potentiometer_Bourns_3314J_Vertical,C123873,3314J-1-501E,seulement en variante dessous
