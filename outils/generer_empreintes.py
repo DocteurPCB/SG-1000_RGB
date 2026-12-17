@@ -18,17 +18,29 @@ def save(name, s):
 os.makedirs(OUT, exist_ok=True)
 # --- mini-DIN 9 femelle coude ; face avant en y+ (a mettre au ras du bord de carte)
 s = head("MiniDIN-9_CUI_MD-90S", "Embase mini-DIN 9 femelle coudee CUI MD-90S (ou equivalent). Face avant cote y+ (bord de carte). "
-         "Pastillage d'apres l'empreinte MD-90S du projet jaguar-av-to-genesis-2-av (MIT).")
+         "Pastillage compatible avec les deux revisions CUI (avant et apres 03/2022), d'apres la fiche MD-S.")
 s += txt("reference", "REF**", 0, -7.6, "F.SilkS") + txt("value", "MiniDIN-9", 0, 0, "F.Fab")
 s += rect(-7, -6.15, 7, 6.15, "F.Fab", 0.1) + rect(-7.25, -6.4, 7.25, 6.4, "F.CrtYd", 0.05)
 s += line(-7.1, -6.25, 7.1, -6.25, "F.SilkS", 0.12) + line(-7.1, -6.25, -7.1, 6.25, "F.SilkS", 0.12) + line(7.1, -6.25, 7.1, 6.25, "F.SilkS", 0.12)
 s += line(-7.1, 6.25, 7.1, 6.25, "F.SilkS", 0.3)
 s += '  (fp_text user "AVANT" (at 0 4.8) (layer "F.SilkS")\n    (effects (font (size 0.8 0.8) (thickness 0.12))))\n'
-pins = {1: (1.5, -2.05), 2: (-0.5, -2.05), 3: (3.85, -2.05), 6: (-3.85, -2.05),
-        4: (1.9, -4.85), 5: (0, -4.85), 7: (3.85, -4.85), 8: (-1.9, -4.85), 9: (-3.85, -4.85)}
-for n, (x, y) in sorted(pins.items()):
-    s += '  (pad "%d" thru_hole %s (at %g %g) (size 1.5 1.5) (drill 1) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % (n, "rect" if n == 1 else "circle", x, y, U())
-s += '  (pad "SH" thru_hole oval (at 0 1.3) (size 3.5 1.75) (drill oval 2.5 1) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % U()
+# Pastillage compatible avec les deux revisions CUI (fiche MD-S du 08/05/2022) :
+#   avant 03/2022 : rangees a 8.2 / 11.0 mm de la face, masse a 4.85 (fente 2.5 x 1), trous 1.0
+#   apres 03/2022 : rangees a 8.5 / 11.0 mm de la face, masse a 4.7 (fente 2.2 x 0.7), trous 0.9
+# Face avant en y = +6.15 ; chaque trou est centre entre les deux positions et agrandi (oblong
+# pour la rangee avant, qui bouge de 0.3 mm en y).
+ANC = {1: (1.5, -2.05), 2: (-0.5, -2.05), 3: (3.85, -2.05), 6: (-3.85, -2.05),
+       4: (1.9, -4.85), 5: (0, -4.85), 7: (3.85, -4.85), 8: (-1.9, -4.85), 9: (-3.85, -4.85)}
+NOU = {1: (1.3, -2.35), 2: (-0.7, -2.35), 3: (4.0, -2.35), 6: (-4.0, -2.35),
+       4: (2.0, -4.85), 5: (0, -4.85), 7: (4.0, -4.85), 8: (-2.0, -4.85), 9: (-4.0, -4.85)}
+for n in sorted(ANC):
+    x = (ANC[n][0] + NOU[n][0]) / 2; y = (ANC[n][1] + NOU[n][1]) / 2
+    forme = "rect" if n == 1 else "oval"
+    if n in (1, 2, 3, 6):    # rangee avant : trou oblong 1.1 x 1.45 (vertical)
+        s += '  (pad "%d" thru_hole %s (at %g %g) (size 1.6 1.95) (drill oval 1.1 1.45) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % (n, forme, x, y, U())
+    else:                    # rangee arriere : trou rond 1.15
+        s += '  (pad "%d" thru_hole %s (at %g %g) (size 1.7 1.7) (drill 1.15) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % (n, "rect" if n == 1 else "circle", x, y, U())
+s += '  (pad "SH" thru_hole oval (at 0 1.375) (size 3.6 2.0) (drill oval 2.6 1.2) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % U()
 save("MiniDIN-9_CUI_MD-90S", s)
 # --- languette de masse dans les encoches oblongues de la carte mere
 s = head("Languette_GND_Oblong_1.0x3.04", "Trou oblong metallise 1.0 x 3.04 mm aligne sur les encoches de masse du bloc RF1 de la SG-1000")
