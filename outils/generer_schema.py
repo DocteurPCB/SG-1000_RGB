@@ -10,6 +10,7 @@ OX, OY = 15, 32   # marge dans le cadre A3
 ROOT = str(uuid.uuid4())
 
 def U(): return str(uuid.uuid4())
+DNP = {"C1", "C3", "C5", "C15"}   # non montes sur la carte d'origine (SC-3000)
 def mm(v): return round(v * MM, 4)
 def mx(v): return mm(v + OX)
 def my(v): return mm(v + OY)
@@ -245,7 +246,7 @@ C("R24", "R", 350, 650, 0, "1.5K")
 C("TR9", "NPN", 340, 715, 0, "2SC945", False)
 C("D5", "D", 350, 750, 90, "1SSA136", False)
 C("R25", "R", 350, 795, 0, "470"); G(350, 810)
-C("C15", "C", 385, 795, 0, "(non marqué)"); G(385, 810)
+C("C15", "C", 385, 795, 0, "(non monté)"); G(385, 810)
 C("R22", "R", 265, 715, 90, "1.8K")
 C("R23", "R", 265, 755, 90, "4.7K")
 C("TR10", "NPN", 465, 690, 0, "2SC945", False)
@@ -257,7 +258,7 @@ C("TR11", "NPN", 605, 720, 0, "2SC945", False)
 C("R30", "R", 615, 650, 0, "2.7K")
 C("D6", "D", 615, 755, 90, "1SSA136", False)
 C("R31", "R", 615, 800, 0, "750Ω"); G(615, 815)
-C("C5", "C", 650, 800, 0, "(non marqué)"); G(650, 815)
+C("C5", "C", 650, 800, 0, "(non monté)"); G(650, 815)
 C("TR12", "NPN", 705, 690, 0, "2SC945", False)
 C("R32", "R", 715, 645, 0, "1K")
 C("R33", "R", 715, 740, 0, "910Ω"); G(715, 755)
@@ -403,7 +404,8 @@ T("SUB P.C.B. CIRCUIT for RGB", 1000, 955, 3.5, True)
 NOTES = ("Notes de transcription :\n"
   "- Rail +V du canal G : pas de point de jonction sur l'original au croisement avec\n"
   "  la verticale +V ; connecte ici (sinon le canal G ne serait pas alimente).\n"
-  "- C5 et le condensateur d'emetteur de TR9 (nomme C15 ici) : valeur non indiquee.\n"
+  "- C1, C3, C5 et C15 (C15 = condensateur d'emetteur de TR9) : non montes sur la\n"
+  "  carte RGB d'origine du SC-3000 ; empreintes gardees (DNP).\n"
   "- R30 lu \"27K\" sur l'original, interprete 2.7K (comme R5/R15).\n"
   "- C7 note \"047/16V\" = 0.47uF/16V (ceramique 0603 en CMS).   R50 = 2.7K.\n"
   "- Version CMS : SOT-23 (B=1, E=2, C=3), SOD-323, 0603, TL497 en SOIC-14.\n"
@@ -528,8 +530,9 @@ for s, x, y, size, bold in texts:
 for ref, c in comps.items():
     (rx, ry, rj), (vx, vy, vj) = field_pos(c)
     power = c["sym"] in ("GND", "FLAG")
-    s = ('  (symbol (lib_id "SG:%s") (at %s %s %d) (unit 1)\n    (in_bom %s) (on_board %s) (dnp no) (uuid %s)\n'
-         % (c["sym"], f(mx(c["x"])), f(my(c["y"])), c["r"], "no" if power else "yes", "no" if power else "yes", U()))
+    s = ('  (symbol (lib_id "SG:%s") (at %s %s %d) (unit 1)\n    (in_bom %s) (on_board %s) (dnp %s) (uuid %s)\n'
+         % (c["sym"], f(mx(c["x"])), f(my(c["y"])), c["r"], "no" if power or ref in DNP else "yes", "no" if power else "yes",
+            "yes" if ref in DNP else "no", U()))
     fa = 90 if c["r"] in (90, 270) else 0
     if c["r"] in (90, 180):   # KiCad inverse la justification des champs pour ces orientations
         sw = {"left": "right", "right": "left", None: None}

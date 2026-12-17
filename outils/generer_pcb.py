@@ -74,6 +74,7 @@ MDIN = (6.65, 3.95)    # dans l'axe de la cinch d'origine (traits de serigraphie
 # pastilles a fil au bord bas (abscisse du centre) : AUDIO et +5V a l'aplomb des broches 4 et 2 du
 # connecteur RF1 d'origine (1,64 mm sous le bord), 9V entre les deux (vers IC1, juste au-dessus),
 # R-Y/B-Y/Y a droite, pres de leurs composants
+DNP = {"C1", "C3", "C5", "C15"}   # non montes sur la carte RGB d'origine (SC-3000)
 EDGE_X = {"J16": 16.68, "J10": 19.18, "J14": 21.68, "J1": 24.18, "J2": 26.68, "J3": 29.18}
 EDGE_PADS = list(EDGE_X)
 REG = {"IC1", "L1", "L2", "C10", "C11", "TR17", "D8", "D9", "R44", "R45", "R46", "R47", "R48", "C8", "C9"}
@@ -114,6 +115,8 @@ def place(netf, schf, pcbf, dsnf):
 
     def add(fp, ref, val):
         fp.SetReference(ref); fp.SetValue(val)
+        if ref in DNP:   # non monte : empreinte gardee, exclu de la BOM et du fichier de placement
+            fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
         for pad in fp.Pads():
             n = nets.get((ref, pad.GetNumber()))
             if n: pad.SetNet(netinfo[n])

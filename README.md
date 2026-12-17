@@ -28,7 +28,7 @@ python3 outils/verifier_netlist.py /tmp/net.net
 
 Points interprétés (voir aussi les notes sur le schéma) : rail +V du canal G
 connecté malgré l'absence de point sur l'original, R31 = 750 Ω, R30 = 2,7 kΩ,
-C7 = 0,47 µF/16 V, R50 = 2,7 kΩ, C5 et C15 sans valeur indiquée.
+C7 = 0,47 µF/16 V, R50 = 2,7 kΩ, C1, C3, C5 et C15 **non montés** (DNP) : vérifié sur la carte RGB d'origine d'un SC-3000 ; leurs empreintes restent sur le PCB, exclues de la BOM et du fichier de placement.
 Transistors en SOT-23 (B=1, E=2, C=3), équivalents CMS des 2SC945 / 2SA733 / 2SA934.
 
 ## PCB CMS (emplacement RF1)
